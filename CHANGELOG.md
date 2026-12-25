@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.3
+- The "Claude Code is not connected" notice no longer floats over the page. It is now a small chip in the top bar next to the theme button; the explanation opens only when you click it, and "Hide for now" removes it for the session.
+
 ## 0.6.2
 - The "Claude Code is not connected" notice is now a small dark pill in the top-right corner: one line, a Details button for the longer explanation and any missing tools, and a close button that hides it for the session. It disappears by itself once Claude Code connects.
 
