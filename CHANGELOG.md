@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1
+- Studio: the audio player in the right-hand panel no longer runs past the panel edge (the time label was cut off), and the phone preview now always fits its column in tall, narrow windows.
+
 ## 0.6.0
 - New name, logo and look: the product is now PropCut. New wordmark (light and dark), app icon and favicon, and every page, launcher, command (`/propcut`), folder (`~/PropCut-Video`) and setting uses the new name.
 - The friendly browser address is now `propcut.localhost`.
