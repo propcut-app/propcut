@@ -8,7 +8,7 @@
       "name": "propcut",
       "source": "./plugins/propcut",
       "description": "Turn raw realtor footage into finished short-form videos. Opens a browser interface for upload, style, brand, prompt, photos, sound, and scene-by-scene revision.",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "category": "productivity"
     }
   ],

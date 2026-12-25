@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2
+- The "Claude Code is not connected" notice is now a small dark pill in the top-right corner: one line, a Details button for the longer explanation and any missing tools, and a close button that hides it for the session. It disappears by itself once Claude Code connects.
+
 ## 0.6.1
 - Studio: the audio player in the right-hand panel no longer runs past the panel edge (the time label was cut off), and the phone preview now always fits its column in tall, narrow windows.
 
