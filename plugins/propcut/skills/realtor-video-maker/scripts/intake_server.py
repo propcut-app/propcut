@@ -315,6 +315,9 @@ def make_handler(project):
             if self.path == "/storyboard":
                 f = project / "storyboard.json"
                 return self.send(200, json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"state": "none"})
+            if self.path == "/compress":      # progress of making the uploaded video 1080p and light (compress_video.py)
+                f = project / "compress.json"
+                return self.send(200, json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"state": "none"})
             if self.path == "/state":
                 brief = json.loads((project / "brief.json").read_text(encoding="utf-8")) if (project / "brief.json").exists() else None
                 files = {k: sorted(p.name for p in (up / k).glob("*")) if (up / k).exists() else [] for k in KINDS}
@@ -347,7 +350,14 @@ def make_handler(project):
                     try: subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("preview_summary.py")), str(project)], capture_output=True, timeout=300)
                     except Exception: pass
                     (project / "preview.pending").unlink(missing_ok=True)
-                (project / "preview.pending").write_text("1"); threading.Thread(target=_pv, daemon=True).start()
+                def _run():
+                    import subprocess      # first make the file 1080p and light (compress_video.py), then read it for the preview
+                    try: subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("compress_video.py")), str(project), str(dest)], capture_output=True, timeout=6 * 3600)
+                    except Exception: (project / "compress.json").unlink(missing_ok=True)
+                    _pv()
+                (project / "preview.pending").write_text("1")
+                (project / "compress.json").write_text(json.dumps({"state": "running", "name": name, "pct": 0, "note": "Checking your video"}), encoding="utf-8")
+                threading.Thread(target=_run, daemon=True).start()
 
         def do_POST(self):
             if not self.guard(): return
@@ -469,6 +479,10 @@ def make_handler(project):
                 ACT.log(project, "You approved the plan" if data.get("state") == "approved" else "You sent your changes to the plan" if data.get("state") == "revised" else "Plan saved", "")
                 return self.send(200, {"saved": "storyboard.json", "state": data.get("state")})
             if self.path != "/brief": return self.send(404, {"error": "not found"})
+            try:      # do not hand Claude a video that is still being replaced by its lighter version
+                if json.loads((project / "compress.json").read_text(encoding="utf-8")).get("state") == "running":
+                    return self.send(409, {"error": "your video is still being made lighter, try again in a moment"})
+            except Exception: pass
             try: data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
             except Exception: return self.send(400, {"error": "invalid json"})
             project.mkdir(parents=True, exist_ok=True)

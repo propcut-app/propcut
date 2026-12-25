@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0
+- Automatic video compression: whatever the size of the uploaded video (a 4K phone clip, a camera file of many GB), PropCut shrinks it to 1080p (short side) H.264 right after the upload, keeps the same file name, and never upscales or replaces a file with a bigger one. Videos that are already 1080p or smaller and light are left alone. The page shows the progress and the before/after size, and Create my video waits until it is done. Original is kept if anything fails. New script `compress_video.py`, new `GET /compress`.
+
 ## 0.6.3
 - The "Claude Code is not connected" notice no longer floats over the page. It is now a small chip in the top bar next to the theme button; the explanation opens only when you click it, and "Hide for now" removes it for the session.
 

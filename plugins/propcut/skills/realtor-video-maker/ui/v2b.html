@@ -288,7 +288,7 @@ html[data-theme=dark] .ccpill .ccchip{color:#eef1e6}
    <p class="lead" style="margin-bottom:26px">Pick a step to fill it in. Each one fits a single screen.</p>
    <section class="blk" data-s="1">
   <div class="lab"><b>1</b>Your footage</div>
-  <div class="drop" id="drop"><strong>Drop your video here</strong>or click to choose a file (the first 90 seconds are used)</div>
+  <div class="drop" id="drop"><strong>Drop your video here</strong>or click to choose a file. Any size works: it is shrunk to 1080p automatically (the first 90 seconds are used)</div>
   <input type="file" id="file" accept="video/*" hidden>
   <div class="vid" id="vid"><video id="vv" muted playsinline></video><div><b id="vn"></b><div class="bar"><i id="vb"></i></div><small id="vs"></small></div></div>
  </section>
@@ -381,12 +381,18 @@ $('#drop').onclick=()=>$('#file').click();
 $('#drop').addEventListener('drop',e=>take(e.dataTransfer.files[0]));$('#file').onchange=e=>take(e.target.files[0]);
 async function take(f){if(!f)return;const url=URL.createObjectURL(f);$('#vv').src=url;$('#vid').classList.add('on');$('#vn').textContent=f.name;$('#vs').textContent='Uploading…';
  S.video={name:f.name,size:f.size};$('#vv').onloadedmetadata=()=>{Object.assign(S.video,{duration:$('#vv').duration,width:$('#vv').videoWidth,height:$('#vv').videoHeight})};refresh();
- if(S.server){try{const r=await put(f,f.name,p=>{$('#vb').style.width=Math.round(p*100)+'%'});S.video.file=r.saved.split('/').pop();$('#vs').textContent='Uploaded'}catch(e){$('#vs').textContent='Upload failed';S.video=null}}else $('#vs').textContent='Preview only: open the interface through the PropCut launcher to upload.';refresh()}
+ if(S.server){try{const r=await put(f,f.name,p=>{$('#vb').style.width=Math.round(p*100)+'%'});S.video.file=r.saved.split('/').pop();$('#vs').textContent='Uploaded';S.video.opt=true;refresh();watchCompress()}catch(e){$('#vs').textContent='Upload failed';S.video=null}}else $('#vs').textContent='Preview only: open the interface through the PropCut launcher to upload.';refresh()}
+
+/* make the video 1080p and light on the server, then carry on */
+async function watchCompress(){try{const c=await (await fetch('/compress')).json();
+ if(c.state==='running'){$('#vs').textContent='Making it lighter… '+(c.pct||0)+'%';$('#vb').style.width=(c.pct||0)+'%';setTimeout(watchCompress,1200);return}
+ if(S.video){S.video.opt=false;if(c.state==='done'){Object.assign(S.video,{size:c.after,width:c.width,height:c.height});$('#vs').textContent='Ready: '+c.note}
+  else if(c.state==='failed')$('#vs').textContent='Uploaded (could not shrink it, the original is used)';else $('#vs').textContent='Ready'+(c.note?': '+c.note:'');$('#vb').style.width='100%';refresh()}}catch(e){if(S.video){S.video.opt=false;refresh()}}}
 
 /* styles */
 const SW=s=>`<div class="pic" style="background:${s.swatch?.bg||'#222'};color:${s.swatch?.dark===false?'#111':'#fff'}">${esc(s.swatch?.a||s.name)}<br>${esc(s.swatch?.b||'')}</div>`;
-function refresh(){try{updSummary()}catch(e){}const n=refs().length,ok=S.video&&(!S.server||S.video.file)&&$('#prompt').value.trim().length>3&&$('#prompt').value.trim().length>3;
- $('#create').disabled=!ok||S.sent;$('#hint').textContent=ok?(n?`Cloning ${n} reference${n>1?'s':''} onto your footage`:'Claude picks the style for you'):(!S.video?'Add your footage':'Write a prompt');
+function refresh(){try{updSummary()}catch(e){}const n=refs().length,ok=S.video&&!S.video.opt&&(!S.server||S.video.file)&&$('#prompt').value.trim().length>3&&$('#prompt').value.trim().length>3;
+ $('#create').disabled=!ok||S.sent;$('#hint').textContent=ok?(n?`Cloning ${n} reference${n>1?'s':''} onto your footage`:'Claude picks the style for you'):(!S.video?'Add your footage':S.video.opt?'Making your video lighter…':'Write a prompt');
  localStorage.setItem('propcut_v2',JSON.stringify({prompt:$('#prompt').value,agent:$('#agent').value,broker:$('#broker').value,phone:$('#phone').value,handle:$('#handle').value,c1:$('#c1').value,platform:$('#platform').value}))}
 ['prompt','agent','broker','phone','handle','c1','platform'].forEach(i=>$('#'+i).addEventListener('input',refresh));
 
