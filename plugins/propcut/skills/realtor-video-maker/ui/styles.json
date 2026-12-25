@@ -1,0 +1,788 @@
+{
+  "_help": "Registry of editing styles shown in the interface. To add a style: append an entry here, document it in references/styles.md and add its builder. 'ready' styles are selectable, 'soon' styles are shown greyed out.",
+  "styles": [
+    {
+      "id": "zoomwave",
+      "name": "Zoomwave",
+      "tagline": "Kinetic type, zoom, neon cards",
+      "description": "Big headline words sit behind you in the hook, punchy zoom in and out, neon cards, flash transitions.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Playfair Display"
+      },
+      "swatch": {
+        "bg": "#0e0e0e",
+        "a": "ZOOM",
+        "b": "WAVE",
+        "glow": true
+      }
+    },
+    {
+      "id": "cleantypo",
+      "name": "Clean typo",
+      "tagline": "Quiet, premium hierarchy",
+      "description": "Refined type hierarchy, glass cards and bar-wipe transitions. Suited to luxury listings.",
+      "status": "ready",
+      "defaultMood": "luxury",
+      "defaultFonts": {
+        "primary": "Montserrat",
+        "secondary": "Playfair Display"
+      },
+      "swatch": {
+        "bg": "#f4f1ea",
+        "a": "Clean",
+        "b": "typo",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "studiocut",
+      "name": "Studio Cut",
+      "tagline": "Light-leak open, bloom cuts, paper cards",
+      "description": "A light leak sweeps the face as the reel opens, every card arrives through a soft white bloom onto warm paper, and each cut back to you punches in. Moody warm grade.",
+      "status": "ready",
+      "defaultMood": "cinematic",
+      "defaultFonts": {
+        "primary": "Montserrat",
+        "secondary": "Playfair Display"
+      },
+      "swatch": {
+        "bg": "#efe8dc",
+        "a": "Studio",
+        "b": "cut",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "neonpulse",
+      "name": "Neon Pulse",
+      "tagline": "Neon swoosh, warm flash cuts, chapter count",
+      "description": "A neon line draws across the frame on every scene, each cut hits with a short warm flash and a zoom punch, and a chapter counter ticks up in the corner. Teal-dark grade.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Montserrat",
+        "secondary": "Playfair Display"
+      },
+      "swatch": {
+        "bg": "#0b1410",
+        "a": "NEON",
+        "b": "PULSE",
+        "glow": true
+      }
+    },
+    {
+      "id": "violetpop",
+      "name": "Violet Pop",
+      "tagline": "Purple studio light, glass number orbs, purple key-word pills",
+      "description": "Cloned from a purple-studio explainer: violet light across the frame, glowing white-on-purple key-word pills, thin lowercase labels, numbered glass orbs on your chest and white cards with a purple wave and outlined numbers.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Montserrat",
+        "secondary": "Playfair Display"
+      },
+      "swatch": {
+        "bg": "#fff",
+        "a": "Violet",
+        "b": "pop",
+        "glow": false
+      }
+    },
+    {
+      "id": "podcastgold",
+      "name": "Podcast Gold",
+      "tagline": "Warm studio, serif captions, cream photo cards",
+      "description": "Cloned from a podcast edit: warm walnut-studio look, small white serif captions on every few words, big editorial serif phrases, and B-roll inside a rounded frame on a cream card. Write on-screen text in normal capitalisation.",
+      "status": "ready",
+      "defaultMood": "luxury",
+      "defaultFonts": {
+        "primary": "Playfair Display",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#d9c7a6",
+        "a": "Podcast",
+        "b": "gold",
+        "glow": false
+      }
+    },
+    {
+      "id": "noirdoc",
+      "name": "Noir Doc",
+      "tagline": "Dark documentary, split B-roll, black-and-white titles",
+      "description": "Cloned from a documentary edit: a dark green-black look with warm highlights, small white captions, wide-tracked white titles, stock footage above you in split scenes, black-and-white emphasis scenes and a soft white fog between scenes.",
+      "status": "ready",
+      "defaultMood": "cinematic",
+      "defaultFonts": {
+        "primary": "Montserrat",
+        "secondary": "Playfair Display"
+      },
+      "swatch": {
+        "bg": "#101211",
+        "a": "Noir",
+        "b": "doc",
+        "glow": false
+      }
+    },
+    {
+      "id": "cyantour",
+      "name": "Cyan Tour",
+      "tagline": "Cyan 3D-glow type, blur-in B-roll, brand watermark",
+      "description": "Cloned from a property-tour reel: big cyan glowing words and numbers that count up, small white labels, aerial and interior B-roll that arrives out of a motion blur, your brand name top-left and handle bottom-left, and a white flash at the end.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Oswald",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#03141a",
+        "a": "Cyan",
+        "b": "tour",
+        "glow": true
+      }
+    },
+    {
+      "id": "trailer",
+      "name": "Movie Trailer",
+      "tagline": "Cinema bars, serif title cards",
+      "description": "Letterboxed picture, wide-tracked serif titles that fade in from blur, film grain. Good for luxury and drama.",
+      "status": "ready",
+      "defaultMood": "luxury",
+      "defaultFonts": {
+        "primary": "Playfair Display",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#0a0a0c",
+        "a": "COMING",
+        "b": "SOON",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "toon",
+      "name": "Toon World",
+      "tagline": "Cartoon sky, speaker in a bubble",
+      "description": "A drawn sky-and-hills world, you in a rounded window at the bottom, giant rainbow titles that bounce in.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#7fd2ff",
+        "a": "FUN",
+        "b": "HOME",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "tagline": "Pixel night city, gold game type",
+      "description": "Purple night skyline with pixel stars, scanlines, gold arcade lettering that drops in step by step.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#1b0f55",
+        "a": "PLAYER",
+        "b": "ONE",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_sprayline",
+      "group": "Behind the Person",
+      "name": "Sprayline",
+      "tagline": "Red spray-painted phrase behind, clean serif captions",
+      "description": "Red spray-painted phrase behind, clean serif captions. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#1a1a1a",
+        "a": "SPRAYLI",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_goldenhour",
+      "group": "Behind the Person",
+      "name": "Golden Hour",
+      "tagline": "Large pale-yellow editorial words behind",
+      "description": "Large pale-yellow editorial words behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#2a2418",
+        "a": "GOLDEN",
+        "b": "HOUR",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_ghostline",
+      "group": "Behind the Person",
+      "name": "Ghostline",
+      "tagline": "Dense white headline cutting behind the subject",
+      "description": "Dense white headline cutting behind the subject. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#111",
+        "a": "GHOSTLI",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_limeswipe",
+      "group": "Behind the Person",
+      "name": "Lime Swipe",
+      "tagline": "Black italic phrase on a sharp lime plate",
+      "description": "Black italic phrase on a sharp lime plate. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#111",
+        "a": "LIME",
+        "b": "SWIPE",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_monument",
+      "group": "Behind the Person",
+      "name": "Monument",
+      "tagline": "Lime uppercase hit behind, handwritten subtitle",
+      "description": "Lime uppercase hit behind, handwritten subtitle. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#14160c",
+        "a": "MONUMEN",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_sunburst",
+      "group": "Behind the Person",
+      "name": "Sunburst",
+      "tagline": "Bright yellow headline bouncing behind",
+      "description": "Bright yellow headline bouncing behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#1c1608",
+        "a": "SUNBURS",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_crimson",
+      "group": "Behind the Person",
+      "name": "Crimson",
+      "tagline": "Red editorial phrase behind soft-white subtitle",
+      "description": "Red editorial phrase behind soft-white subtitle. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#fff4ee",
+        "a": "CRIMSON",
+        "b": "",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "bp_gatekeep",
+      "group": "Behind the Person",
+      "name": "Gatekeep",
+      "tagline": "Royal-blue brush-script word behind",
+      "description": "Royal-blue brush-script word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#111827",
+        "a": "GATEKEE",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_retrocut",
+      "group": "Behind the Person",
+      "name": "Retro Cut",
+      "tagline": "8-bit pixel word behind, typewriter subtitles",
+      "description": "8-bit pixel word behind, typewriter subtitles. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#20103a",
+        "a": "RETRO",
+        "b": "CUT",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_sticker",
+      "group": "Behind the Person",
+      "name": "Sticker",
+      "tagline": "Chunky comic word behind, cream subtitles",
+      "description": "Chunky comic word behind, cream subtitles. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#3a2a12",
+        "a": "STICKER",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_calligraph",
+      "group": "Behind the Person",
+      "name": "Calligraph",
+      "tagline": "Ornate cobalt calligraphy word behind",
+      "description": "Ornate cobalt calligraphy word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#f5f2ea",
+        "a": "CALLIGR",
+        "b": "",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "bp_soundwave",
+      "group": "Behind the Person",
+      "name": "Soundwave",
+      "tagline": "Fat rounded olive word behind",
+      "description": "Fat rounded olive word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#f4efe0",
+        "a": "SOUNDWA",
+        "b": "",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "bp_signal",
+      "group": "Behind the Person",
+      "name": "Signal",
+      "tagline": "Neon-green impact word behind",
+      "description": "Neon-green impact word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#050805",
+        "a": "SIGNAL",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_kumar",
+      "group": "Behind the Person",
+      "name": "Kumar",
+      "tagline": "Big red editorial serif locked behind",
+      "description": "Big red editorial serif locked behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#fff",
+        "a": "KUMAR",
+        "b": "",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "bp_deepfocus",
+      "group": "Behind the Person",
+      "name": "Deep Focus",
+      "tagline": "Text in real 3D space behind you",
+      "description": "Text in real 3D space behind you. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#1a1d24",
+        "a": "DEEP",
+        "b": "FOCUS",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_eclipse",
+      "group": "Behind the Person",
+      "name": "Eclipse",
+      "tagline": "Key word locks behind, subtitles ride the chest",
+      "description": "Key word locks behind, subtitles ride the chest. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#0d0d10",
+        "a": "ECLIPSE",
+        "b": "",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_tallbevel",
+      "group": "Behind the Person",
+      "name": "Tall Bevel",
+      "tagline": "Giant lit stretched word behind the head",
+      "description": "Giant lit stretched word behind the head. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#1a120a",
+        "a": "TALL",
+        "b": "BEVEL",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_tailored",
+      "group": "Behind the Person",
+      "name": "Tailored Type",
+      "tagline": "Magazine type pairing context, script and condensed",
+      "description": "Magazine type pairing context, script and condensed. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#1b1b1b",
+        "a": "TAILORE",
+        "b": "TYPE",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_purplestack",
+      "group": "Behind the Person",
+      "name": "Purple Stack",
+      "tagline": "Mixed-font lavender headlines behind",
+      "description": "Mixed-font lavender headlines behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#151022",
+        "a": "PURPLE",
+        "b": "STACK",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_limedepth",
+      "group": "Behind the Person",
+      "name": "Lime Depth",
+      "tagline": "White setup line in front, lime payoff behind",
+      "description": "White setup line in front, lime payoff behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#0d0d0d",
+        "a": "LIME",
+        "b": "DEPTH",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "bp_pastelfisheye",
+      "group": "Behind the Person",
+      "name": "Pastel Fisheye",
+      "tagline": "Pastel editorial type bending around you",
+      "description": "Pastel editorial type bending around you. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#2a2030",
+        "a": "PASTEL",
+        "b": "FISHEYE",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "pinkpop",
+      "group": "Cloned",
+      "name": "Pink Pop",
+      "tagline": "Lilac keyword above you, thin lead-in",
+      "description": "Cloned from a Pinterest real-estate reel: a heavy lilac italic key word sits right above your head with a thin white lead-in tucked into its corner, glass pills, punchy zoom cuts.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Montserrat",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#3b2a4d",
+        "a": "pink",
+        "b": "pop",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "pixelband",
+      "group": "Cloned",
+      "name": "Pixel Band",
+      "tagline": "Gold stacked words, pixel wipes, blue cards",
+      "description": "Cloned from a Pinterest explainer reel: bold gold key words over white lead-ins, pixel-block wipes into solid blue and white cards, white-outlined glass pills.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#127BDE",
+        "a": "GOLD",
+        "b": "PIXEL",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "lemo_keynote",
+      "group": "Lemo",
+      "name": "Dark Keynote",
+      "tagline": "Black stage, lime accent, UI toasts",
+      "description": "Near-black gradient with a hairline grid, one lime accent, captions as UI toasts, cuts that expand and collapse like interface windows. Style grammar from the Lemo-Opuscar library.",
+      "status": "ready",
+      "defaultMood": "focused",
+      "defaultFonts": {
+        "primary": "Inter",
+        "secondary": "JetBrains Mono"
+      },
+      "swatch": {
+        "bg": "#0a0b0f",
+        "a": "LIME",
+        "b": "UI",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "lemo_swiss",
+      "group": "Lemo",
+      "name": "Swiss Motion",
+      "tagline": "Grid, one red, knife wipes",
+      "description": "International Typographic Style: off-white grid cards, flush-left lowercase Inter, one signal red, headlines that rise out of a clip and knife-edge wipes between scenes. Style grammar from the Lemo-Opuscar library.",
+      "status": "ready",
+      "defaultMood": "focused",
+      "defaultFonts": {
+        "primary": "Inter",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#EAE9E5",
+        "a": "grid",
+        "b": "RED",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "lemo_deco",
+      "group": "Lemo",
+      "name": "Art Deco",
+      "tagline": "Black lacquer, gold, split doors",
+      "description": "1930s poster energy: warm black, engraved gold keylines, centred axis, sunburst cards and doors that split along the centre on every cut. Style grammar from the Lemo-Opuscar library.",
+      "status": "ready",
+      "defaultMood": "cinematic",
+      "defaultFonts": {
+        "primary": "Playfair Display",
+        "secondary": "Outfit"
+      },
+      "swatch": {
+        "bg": "#0b0804",
+        "a": "GOLD",
+        "b": "DECO",
+        "glow": false,
+        "dark": true
+      }
+    },
+    {
+      "id": "lemo_pop",
+      "group": "Lemo",
+      "name": "Pop Art",
+      "tagline": "Red, yellow, blue, printed type",
+      "description": "Printed pop-art plates: outlined condensed headlines with offset shadows, halftone-dot cards, tilted paper-slip captions and vertical print wipes. Style grammar from the Lemo-Opuscar library.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "League Gothic",
+        "secondary": "Archivo Black"
+      },
+      "swatch": {
+        "bg": "#E4232B",
+        "a": "POP",
+        "b": "ART",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "lemo_riso",
+      "group": "Lemo",
+      "name": "Risograph",
+      "tagline": "Paper, blue and pink inks",
+      "description": "Warm paper with blue and fluorescent-pink soy inks: offset-printed headlines, dotted cards and overprint circles that grow over the frame between scenes. Style grammar from the Lemo-Opuscar library.",
+      "status": "ready",
+      "defaultMood": "upbeat",
+      "defaultFonts": {
+        "primary": "Archivo Black",
+        "secondary": "Poppins"
+      },
+      "swatch": {
+        "bg": "#F4EEE2",
+        "a": "BLUE",
+        "b": "PINK",
+        "glow": false,
+        "dark": false
+      }
+    },
+    {
+      "id": "searchlight",
+      "group": "Cloned",
+      "name": "Search Spotlight",
+      "tagline": "Warm dark room, typed search bar, orange key words",
+      "description": "Cloned from a Pinterest explainer reel: three-tier top copy whose words light up as they are spoken (small white lead, big orange key phrase, grey tail), a typed search bar with results, floating search pills and white bordered cards with a peach glow.",
+      "status": "ready",
+      "defaultMood": "focused",
+      "defaultFonts": {
+        "primary": "Inter",
+        "secondary": "Inter"
+      },
+      "swatch": {
+        "bg": "#1c110b",
+        "a": "SEARCH",
+        "b": "SPOT",
+        "glow": true,
+        "dark": true
+      }
+    }
+  ]
+}

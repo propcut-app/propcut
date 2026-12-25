@@ -1,0 +1,32 @@
+{
+  "_help": "Realtor-editable sound settings. Volumes are 0..1 (1 = full). Copy to <project>/sound.json and edit, or let the intake interface write it. After any change run: python scripts/mix_audio.py <project> (takes seconds, no visual re-render needed before the final render).",
+  "music": {
+    "enabled": true,
+    "mood": "upbeat",
+    "file": null,
+    "volume": 0.3,
+    "start": 0,
+    "fade_in": 0.6,
+    "fade_out": 1.5,
+    "duck": { "enabled": true, "amount": 0.6, "threshold": 0.02, "attack": 0.04, "release": 0.3 }
+  },
+  "sfx": {
+    "enabled": true,
+    "master": 0.8,
+    "below_voice_db": 6,
+    "categories": {
+      "transition": { "enabled": true, "volume": 0.9, "sound": "whoosh" },
+      "word":       { "enabled": true, "volume": 0.8, "sound": "hit" },
+      "connector":  { "enabled": true, "volume": 0.5, "sound": "tick" },
+      "caption":    { "enabled": true, "volume": 0.7, "sound": "pop" },
+      "zoom":       { "enabled": true, "volume": 0.55, "sound": "whoosh_soft" },
+      "card":       { "enabled": true, "volume": 0.6, "sound": "shimmer" },
+      "cta":        { "enabled": true, "volume": 0.8, "sound": "riser" }
+    }
+  },
+  "overrides": {
+    "_example": "Key = '<category>@<seconds>' exactly as listed in sfx_events.json. Fields: mute, sound, volume, offset (seconds, negative = earlier).",
+    "_example transition@3.9": { "mute": false, "sound": "swipe", "volume": 1.0, "offset": 0.0 }
+  },
+  "loudness": { "peak_ceiling_db": -6.0 }
+}

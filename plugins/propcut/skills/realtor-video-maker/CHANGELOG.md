@@ -1,0 +1,17 @@
+
+- Lemo-Opuscar styles added as a "Lemo" group: Dark Keynote, Swiss Motion, Art Deco, Pop Art, Risograph (palette, type, caption component and transitions from the Lemo-Opuscar library).
+- Classic UI: new Scene preview reel on the Scenes tab (real frames of every scene from the built draft, phone mock, live play, timeline bar, filmstrip). scene_snaps.py runs automatically from post_result.py draft.
+- v2 interface: same scene preview reel (mobile-ready). Searchlight headline no longer wraps on long area names.
+- v2: removed the Style step (style comes from the reference links, or Claude picks one); per-scene edit prompt box in the scene preview.
+- v2: minimal progress line (step title, one-line note, segmented bar, elapsed time while Claude works).
+- v2 interface branded PropCut (logo in the nav, tab title and icon).
+- v2: attach photos, GIF, SVG, video, audio, articles and links to any prompt (scene or whole video); removed 'Open the full editor'. Server: /upload/attach and attachments/links in feedback.json.
+- New landing page at / (hero prompt box, quick-start cards, style gallery, "1,000+ agents worldwide" section); the studio (workspace layout) moved to /studio; the previous single-column page stays at /v2.
+- Light and dark mode on the landing page and the studio, with a toggle in the nav; the choice is remembered. Dark-mode logo variant added.
+- A prompt typed on the landing page is carried into the studio's prompt step.
+- Landing page: the Styles gallery was replaced by a "How it works" animated walkthrough (footage, prompt, style link, create, edit by prompt, render and download) with play/pause, scrubber and chapter buttons.
+- Landing page motion: the 1,000+ number counts up when it scrolls into view; eased smooth scrolling (wheel, desktop only), scroll reveal with stagger, headline word reveal, scroll progress bar, nav shadow on scroll, typed example prompts in the hero box, hover lifts on cards. All of it respects reduced-motion.
+- Landing page: longer scroll glide plus scroll-linked depth (hero parallax, the walkthrough and call-to-action zoom in as they enter, cards drift at different speeds).
+- Landing page: scroll feel reworked after studying a reference site: time-based glide (same on 60 and 144 Hz screens), reveal choreography (headlines focus in with blur, text rises, walkthrough unveils from a slight zoom, elements re-animate when scrolling back up), soft ground tint behind the worldwide section.
+- Landing page: black footer with a giant cropped wordmark, a Terms page at /terms, and a Help form that sends messages to the owner's inbox (through the FormSubmit service, with a mailto fallback).
+- Help form now posts to the local server (/help): every message is saved to PropCut-Video/help/help_messages.jsonl and emailed through SMTP when PropCut-Video/help/smtp.json exists. Replaces the third-party form service, which hung.

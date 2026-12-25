@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+smtp.json
+help_messages.jsonl
+.env
+*.mp4
+*.log
