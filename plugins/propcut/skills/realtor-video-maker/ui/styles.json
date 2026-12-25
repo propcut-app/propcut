@@ -1,788 +1,1991 @@
 {
-  "_help": "Registry of editing styles shown in the interface. To add a style: append an entry here, document it in references/styles.md and add its builder. 'ready' styles are selectable, 'soon' styles are shown greyed out.",
-  "styles": [
-    {
-      "id": "zoomwave",
-      "name": "Zoomwave",
-      "tagline": "Kinetic type, zoom, neon cards",
-      "description": "Big headline words sit behind you in the hook, punchy zoom in and out, neon cards, flash transitions.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Playfair Display"
-      },
-      "swatch": {
-        "bg": "#0e0e0e",
-        "a": "ZOOM",
-        "b": "WAVE",
-        "glow": true
-      }
-    },
-    {
-      "id": "cleantypo",
-      "name": "Clean typo",
-      "tagline": "Quiet, premium hierarchy",
-      "description": "Refined type hierarchy, glass cards and bar-wipe transitions. Suited to luxury listings.",
-      "status": "ready",
-      "defaultMood": "luxury",
-      "defaultFonts": {
-        "primary": "Montserrat",
-        "secondary": "Playfair Display"
-      },
-      "swatch": {
-        "bg": "#f4f1ea",
-        "a": "Clean",
-        "b": "typo",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "studiocut",
-      "name": "Studio Cut",
-      "tagline": "Light-leak open, bloom cuts, paper cards",
-      "description": "A light leak sweeps the face as the reel opens, every card arrives through a soft white bloom onto warm paper, and each cut back to you punches in. Moody warm grade.",
-      "status": "ready",
-      "defaultMood": "cinematic",
-      "defaultFonts": {
-        "primary": "Montserrat",
-        "secondary": "Playfair Display"
-      },
-      "swatch": {
-        "bg": "#efe8dc",
-        "a": "Studio",
-        "b": "cut",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "neonpulse",
-      "name": "Neon Pulse",
-      "tagline": "Neon swoosh, warm flash cuts, chapter count",
-      "description": "A neon line draws across the frame on every scene, each cut hits with a short warm flash and a zoom punch, and a chapter counter ticks up in the corner. Teal-dark grade.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Montserrat",
-        "secondary": "Playfair Display"
-      },
-      "swatch": {
-        "bg": "#0b1410",
-        "a": "NEON",
-        "b": "PULSE",
-        "glow": true
-      }
-    },
-    {
-      "id": "violetpop",
-      "name": "Violet Pop",
-      "tagline": "Purple studio light, glass number orbs, purple key-word pills",
-      "description": "Cloned from a purple-studio explainer: violet light across the frame, glowing white-on-purple key-word pills, thin lowercase labels, numbered glass orbs on your chest and white cards with a purple wave and outlined numbers.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Montserrat",
-        "secondary": "Playfair Display"
-      },
-      "swatch": {
-        "bg": "#fff",
-        "a": "Violet",
-        "b": "pop",
-        "glow": false
-      }
-    },
-    {
-      "id": "podcastgold",
-      "name": "Podcast Gold",
-      "tagline": "Warm studio, serif captions, cream photo cards",
-      "description": "Cloned from a podcast edit: warm walnut-studio look, small white serif captions on every few words, big editorial serif phrases, and B-roll inside a rounded frame on a cream card. Write on-screen text in normal capitalisation.",
-      "status": "ready",
-      "defaultMood": "luxury",
-      "defaultFonts": {
-        "primary": "Playfair Display",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#d9c7a6",
-        "a": "Podcast",
-        "b": "gold",
-        "glow": false
-      }
-    },
-    {
-      "id": "noirdoc",
-      "name": "Noir Doc",
-      "tagline": "Dark documentary, split B-roll, black-and-white titles",
-      "description": "Cloned from a documentary edit: a dark green-black look with warm highlights, small white captions, wide-tracked white titles, stock footage above you in split scenes, black-and-white emphasis scenes and a soft white fog between scenes.",
-      "status": "ready",
-      "defaultMood": "cinematic",
-      "defaultFonts": {
-        "primary": "Montserrat",
-        "secondary": "Playfair Display"
-      },
-      "swatch": {
-        "bg": "#101211",
-        "a": "Noir",
-        "b": "doc",
-        "glow": false
-      }
-    },
-    {
-      "id": "cyantour",
-      "name": "Cyan Tour",
-      "tagline": "Cyan 3D-glow type, blur-in B-roll, brand watermark",
-      "description": "Cloned from a property-tour reel: big cyan glowing words and numbers that count up, small white labels, aerial and interior B-roll that arrives out of a motion blur, your brand name top-left and handle bottom-left, and a white flash at the end.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Oswald",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#03141a",
-        "a": "Cyan",
-        "b": "tour",
-        "glow": true
-      }
-    },
-    {
-      "id": "trailer",
-      "name": "Movie Trailer",
-      "tagline": "Cinema bars, serif title cards",
-      "description": "Letterboxed picture, wide-tracked serif titles that fade in from blur, film grain. Good for luxury and drama.",
-      "status": "ready",
-      "defaultMood": "luxury",
-      "defaultFonts": {
-        "primary": "Playfair Display",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#0a0a0c",
-        "a": "COMING",
-        "b": "SOON",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "toon",
-      "name": "Toon World",
-      "tagline": "Cartoon sky, speaker in a bubble",
-      "description": "A drawn sky-and-hills world, you in a rounded window at the bottom, giant rainbow titles that bounce in.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#7fd2ff",
-        "a": "FUN",
-        "b": "HOME",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "arcade",
-      "name": "Arcade",
-      "tagline": "Pixel night city, gold game type",
-      "description": "Purple night skyline with pixel stars, scanlines, gold arcade lettering that drops in step by step.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#1b0f55",
-        "a": "PLAYER",
-        "b": "ONE",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_sprayline",
-      "group": "Behind the Person",
-      "name": "Sprayline",
-      "tagline": "Red spray-painted phrase behind, clean serif captions",
-      "description": "Red spray-painted phrase behind, clean serif captions. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#1a1a1a",
-        "a": "SPRAYLI",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_goldenhour",
-      "group": "Behind the Person",
-      "name": "Golden Hour",
-      "tagline": "Large pale-yellow editorial words behind",
-      "description": "Large pale-yellow editorial words behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#2a2418",
-        "a": "GOLDEN",
-        "b": "HOUR",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_ghostline",
-      "group": "Behind the Person",
-      "name": "Ghostline",
-      "tagline": "Dense white headline cutting behind the subject",
-      "description": "Dense white headline cutting behind the subject. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#111",
-        "a": "GHOSTLI",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_limeswipe",
-      "group": "Behind the Person",
-      "name": "Lime Swipe",
-      "tagline": "Black italic phrase on a sharp lime plate",
-      "description": "Black italic phrase on a sharp lime plate. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#111",
-        "a": "LIME",
-        "b": "SWIPE",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_monument",
-      "group": "Behind the Person",
-      "name": "Monument",
-      "tagline": "Lime uppercase hit behind, handwritten subtitle",
-      "description": "Lime uppercase hit behind, handwritten subtitle. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#14160c",
-        "a": "MONUMEN",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_sunburst",
-      "group": "Behind the Person",
-      "name": "Sunburst",
-      "tagline": "Bright yellow headline bouncing behind",
-      "description": "Bright yellow headline bouncing behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#1c1608",
-        "a": "SUNBURS",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_crimson",
-      "group": "Behind the Person",
-      "name": "Crimson",
-      "tagline": "Red editorial phrase behind soft-white subtitle",
-      "description": "Red editorial phrase behind soft-white subtitle. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#fff4ee",
-        "a": "CRIMSON",
-        "b": "",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "bp_gatekeep",
-      "group": "Behind the Person",
-      "name": "Gatekeep",
-      "tagline": "Royal-blue brush-script word behind",
-      "description": "Royal-blue brush-script word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#111827",
-        "a": "GATEKEE",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_retrocut",
-      "group": "Behind the Person",
-      "name": "Retro Cut",
-      "tagline": "8-bit pixel word behind, typewriter subtitles",
-      "description": "8-bit pixel word behind, typewriter subtitles. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#20103a",
-        "a": "RETRO",
-        "b": "CUT",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_sticker",
-      "group": "Behind the Person",
-      "name": "Sticker",
-      "tagline": "Chunky comic word behind, cream subtitles",
-      "description": "Chunky comic word behind, cream subtitles. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#3a2a12",
-        "a": "STICKER",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_calligraph",
-      "group": "Behind the Person",
-      "name": "Calligraph",
-      "tagline": "Ornate cobalt calligraphy word behind",
-      "description": "Ornate cobalt calligraphy word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#f5f2ea",
-        "a": "CALLIGR",
-        "b": "",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "bp_soundwave",
-      "group": "Behind the Person",
-      "name": "Soundwave",
-      "tagline": "Fat rounded olive word behind",
-      "description": "Fat rounded olive word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#f4efe0",
-        "a": "SOUNDWA",
-        "b": "",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "bp_signal",
-      "group": "Behind the Person",
-      "name": "Signal",
-      "tagline": "Neon-green impact word behind",
-      "description": "Neon-green impact word behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#050805",
-        "a": "SIGNAL",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_kumar",
-      "group": "Behind the Person",
-      "name": "Kumar",
-      "tagline": "Big red editorial serif locked behind",
-      "description": "Big red editorial serif locked behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#fff",
-        "a": "KUMAR",
-        "b": "",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "bp_deepfocus",
-      "group": "Behind the Person",
-      "name": "Deep Focus",
-      "tagline": "Text in real 3D space behind you",
-      "description": "Text in real 3D space behind you. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#1a1d24",
-        "a": "DEEP",
-        "b": "FOCUS",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_eclipse",
-      "group": "Behind the Person",
-      "name": "Eclipse",
-      "tagline": "Key word locks behind, subtitles ride the chest",
-      "description": "Key word locks behind, subtitles ride the chest. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#0d0d10",
-        "a": "ECLIPSE",
-        "b": "",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_tallbevel",
-      "group": "Behind the Person",
-      "name": "Tall Bevel",
-      "tagline": "Giant lit stretched word behind the head",
-      "description": "Giant lit stretched word behind the head. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#1a120a",
-        "a": "TALL",
-        "b": "BEVEL",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_tailored",
-      "group": "Behind the Person",
-      "name": "Tailored Type",
-      "tagline": "Magazine type pairing context, script and condensed",
-      "description": "Magazine type pairing context, script and condensed. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#1b1b1b",
-        "a": "TAILORE",
-        "b": "TYPE",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_purplestack",
-      "group": "Behind the Person",
-      "name": "Purple Stack",
-      "tagline": "Mixed-font lavender headlines behind",
-      "description": "Mixed-font lavender headlines behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#151022",
-        "a": "PURPLE",
-        "b": "STACK",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_limedepth",
-      "group": "Behind the Person",
-      "name": "Lime Depth",
-      "tagline": "White setup line in front, lime payoff behind",
-      "description": "White setup line in front, lime payoff behind. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#0d0d0d",
-        "a": "LIME",
-        "b": "DEPTH",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "bp_pastelfisheye",
-      "group": "Behind the Person",
-      "name": "Pastel Fisheye",
-      "tagline": "Pastel editorial type bending around you",
-      "description": "Pastel editorial type bending around you. The key word stays behind you all through the video; subtitles stay in front. Needs the cutout pass.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#2a2030",
-        "a": "PASTEL",
-        "b": "FISHEYE",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "pinkpop",
-      "group": "Cloned",
-      "name": "Pink Pop",
-      "tagline": "Lilac keyword above you, thin lead-in",
-      "description": "Cloned from a Pinterest real-estate reel: a heavy lilac italic key word sits right above your head with a thin white lead-in tucked into its corner, glass pills, punchy zoom cuts.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Montserrat",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#3b2a4d",
-        "a": "pink",
-        "b": "pop",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "pixelband",
-      "group": "Cloned",
-      "name": "Pixel Band",
-      "tagline": "Gold stacked words, pixel wipes, blue cards",
-      "description": "Cloned from a Pinterest explainer reel: bold gold key words over white lead-ins, pixel-block wipes into solid blue and white cards, white-outlined glass pills.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#127BDE",
-        "a": "GOLD",
-        "b": "PIXEL",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "lemo_keynote",
-      "group": "Lemo",
-      "name": "Dark Keynote",
-      "tagline": "Black stage, lime accent, UI toasts",
-      "description": "Near-black gradient with a hairline grid, one lime accent, captions as UI toasts, cuts that expand and collapse like interface windows. Style grammar from the Lemo-Opuscar library.",
-      "status": "ready",
-      "defaultMood": "focused",
-      "defaultFonts": {
-        "primary": "Inter",
-        "secondary": "JetBrains Mono"
-      },
-      "swatch": {
-        "bg": "#0a0b0f",
-        "a": "LIME",
-        "b": "UI",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "lemo_swiss",
-      "group": "Lemo",
-      "name": "Swiss Motion",
-      "tagline": "Grid, one red, knife wipes",
-      "description": "International Typographic Style: off-white grid cards, flush-left lowercase Inter, one signal red, headlines that rise out of a clip and knife-edge wipes between scenes. Style grammar from the Lemo-Opuscar library.",
-      "status": "ready",
-      "defaultMood": "focused",
-      "defaultFonts": {
-        "primary": "Inter",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#EAE9E5",
-        "a": "grid",
-        "b": "RED",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "lemo_deco",
-      "group": "Lemo",
-      "name": "Art Deco",
-      "tagline": "Black lacquer, gold, split doors",
-      "description": "1930s poster energy: warm black, engraved gold keylines, centred axis, sunburst cards and doors that split along the centre on every cut. Style grammar from the Lemo-Opuscar library.",
-      "status": "ready",
-      "defaultMood": "cinematic",
-      "defaultFonts": {
-        "primary": "Playfair Display",
-        "secondary": "Outfit"
-      },
-      "swatch": {
-        "bg": "#0b0804",
-        "a": "GOLD",
-        "b": "DECO",
-        "glow": false,
-        "dark": true
-      }
-    },
-    {
-      "id": "lemo_pop",
-      "group": "Lemo",
-      "name": "Pop Art",
-      "tagline": "Red, yellow, blue, printed type",
-      "description": "Printed pop-art plates: outlined condensed headlines with offset shadows, halftone-dot cards, tilted paper-slip captions and vertical print wipes. Style grammar from the Lemo-Opuscar library.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "League Gothic",
-        "secondary": "Archivo Black"
-      },
-      "swatch": {
-        "bg": "#E4232B",
-        "a": "POP",
-        "b": "ART",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "lemo_riso",
-      "group": "Lemo",
-      "name": "Risograph",
-      "tagline": "Paper, blue and pink inks",
-      "description": "Warm paper with blue and fluorescent-pink soy inks: offset-printed headlines, dotted cards and overprint circles that grow over the frame between scenes. Style grammar from the Lemo-Opuscar library.",
-      "status": "ready",
-      "defaultMood": "upbeat",
-      "defaultFonts": {
-        "primary": "Archivo Black",
-        "secondary": "Poppins"
-      },
-      "swatch": {
-        "bg": "#F4EEE2",
-        "a": "BLUE",
-        "b": "PINK",
-        "glow": false,
-        "dark": false
-      }
-    },
-    {
-      "id": "searchlight",
-      "group": "Cloned",
-      "name": "Search Spotlight",
-      "tagline": "Warm dark room, typed search bar, orange key words",
-      "description": "Cloned from a Pinterest explainer reel: three-tier top copy whose words light up as they are spoken (small white lead, big orange key phrase, grey tail), a typed search bar with results, floating search pills and white bordered cards with a peach glow.",
-      "status": "ready",
-      "defaultMood": "focused",
-      "defaultFonts": {
-        "primary": "Inter",
-        "secondary": "Inter"
-      },
-      "swatch": {
-        "bg": "#1c110b",
-        "a": "SEARCH",
-        "b": "SPOT",
-        "glow": true,
-        "dark": true
-      }
-    }
-  ]
+ "_help": "The 99 styles of the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar). Every video is made by the lemo-opuscar skill in exactly one of these styles; ids are 'lemo:<folder>'. A style whose needs contains image-generation also needs an image generator.",
+ "styles": [
+  {
+   "id": "lemo:archive-lighttable",
+   "name": "Archive Light Table",
+   "tagline": "Instruments & Evidence",
+   "description": "The telegram said 57 seconds; under a loupe, the Wrights' glass negatives and the archive say 59.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#191938",
+    "a": "Archive",
+    "b": "Light Table",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:art-deco",
+   "name": "Art Deco",
+   "tagline": "Graphic & Type",
+   "description": "A grand hotel, 1930: a bellboy races lifts and revolving doors to deliver one letter before midnight.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#381a19",
+    "a": "Art",
+    "b": "Deco",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:ascii-crt",
+   "name": "CRT ASCII Terminal",
+   "tagline": "Film & Tape",
+   "description": "A moon-base AI wakes after forty years to a signal from Earth, and replies by drawing “home” in characters.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Film & Tape",
+   "swatch": {
+    "bg": "#231938",
+    "a": "CRT",
+    "b": "ASCII Termin",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:assembly-line-diagram",
+   "name": "Assembly-Line Diagram",
+   "tagline": "Line Diagrams",
+   "description": "A body cut open as a factory that runs backwards: a 12:30 sandwich is taken apart station by station, and six hours later it runs for the bus.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#38192e",
+    "a": "Assembly-L",
+    "b": "Diagram",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:backrooms",
+   "name": "Liminal Found Footage",
+   "tagline": "Film & Tape",
+   "description": "A new night-shift hire films their first night in an endless yellow office, following the rules on the wall.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Film & Tape",
+   "swatch": {
+    "bg": "#193438",
+    "a": "Liminal",
+    "b": "Found Footag",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:bauhaus-shapes",
+   "name": "Bauhaus Shapes",
+   "tagline": "Graphic & Type",
+   "description": "One dot doubles every ten years: 128 after seventy, 6.02 without compounding, and the last ten years are worth all the rest.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#381927",
+    "a": "Bauhaus",
+    "b": "Shapes",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:blueprint",
+   "name": "Blueprint",
+   "tagline": "Line Diagrams",
+   "description": "An inventor's blueprint draws, explodes and assembles a cloud-catching machine, and its revision cloud starts to rain.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#192338",
+    "a": "Blueprint",
+    "b": "",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:brick-toy",
+   "name": "Brick Toy",
+   "tagline": "3D & Miniature",
+   "description": "A brick astronaut builds a rocket from spare parts and flies to a brick moon.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#19382a",
+    "a": "Brick",
+    "b": "Toy",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:briefing-board",
+   "name": "Engineering Briefing Board",
+   "tagline": "Instruments & Evidence",
+   "description": "Four bridge types are tested on one briefing wall, and the ship that must pass under picks the winner.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#193824",
+    "a": "Engineerin",
+    "b": "Briefing Boa",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:caption-news",
+   "name": "Caption News",
+   "tagline": "Edit & Documentary",
+   "description": "America lost 1.3 million bee colonies, yet the count rose 6 %: a news short that works with the sound off.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#373819",
+    "a": "Caption",
+    "b": "News",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:cel-anime-80s",
+   "name": "80s Cel Anime",
+   "tagline": "Cartoons",
+   "description": "A courier girl rides through a rain-soaked neon city to deliver a tape before the dawn launch.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Cartoons",
+   "swatch": {
+    "bg": "#381921",
+    "a": "80s",
+    "b": "Cel Anime",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:chalkboard",
+   "name": "Chalkboard",
+   "tagline": "Sketch & Board",
+   "description": "Chalk writes a popular claim about two characters, wipes it, and traces 射 back three thousand years.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Sketch & Board",
+   "swatch": {
+    "bg": "#382419",
+    "a": "Chalkboard",
+    "b": "",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:circuit-board",
+   "name": "Circuit Board",
+   "tagline": "Light & Lines",
+   "description": "Rivers become copper traces as current runs 2,080 km from a dam to a phone charger.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Light & Lines",
+   "swatch": {
+    "bg": "#2c3819",
+    "a": "Circuit",
+    "b": "Board",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:city-symphony",
+   "name": "City Symphony",
+   "tagline": "Edit & Documentary",
+   "description": "One day in New York in time-lapse: rivers of light, a grid on the sixteenths, 1899 beside today.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#193238",
+    "a": "City",
+    "b": "Symphony",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:colored-pencil",
+   "name": "Colored-Pencil Science Illustration",
+   "tagline": "Painting & Illustration",
+   "description": "Do trees feed each other? A pencil drawing sinks below the grass, follows one grain of sugar along a fungal thread to the next tree, and pulls back over a whole wood joined underground.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Painting & Illustration",
+   "swatch": {
+    "bg": "#383019",
+    "a": "Colored-Pe",
+    "b": "Science Illu",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:comic-history",
+   "name": "Comic History Cartoon",
+   "tagline": "Cartoons",
+   "description": "Alsace-Lorraine changed hands four times between 1871 and 1945: each time someone tore off the paper and pasted a new piece, and the woman living on it never moved.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [
+    "image-generation"
+   ],
+   "group": "Cartoons",
+   "swatch": {
+    "bg": "#38191d",
+    "a": "Comic",
+    "b": "History Cart",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:countdown",
+   "name": "Live Countdown Split-screen",
+   "tagline": "Edit & Documentary",
+   "description": "The last minute of the Artemis II launch, uncut: one cell opens to nine, and they merge into one at ignition.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#1d3819",
+    "a": "Live",
+    "b": "Countdown Sp",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:crayon-book",
+   "name": "Crayon Picture Book",
+   "tagline": "Painting & Illustration",
+   "description": "The moon can't sleep, so a little girl climbs onto the roof to sing it a lullaby.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Painting & Illustration",
+   "swatch": {
+    "bg": "#38191c",
+    "a": "Crayon",
+    "b": "Picture Book",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:crayon-world",
+   "name": "Crayon World 3D",
+   "tagline": "3D & Miniature",
+   "description": "A first-person flight over a crayon village to one flower in an old man's garden; then his eyes, and what he says.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#1a3819",
+    "a": "Crayon",
+    "b": "World 3D",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:dark-documentary",
+   "name": "Radar Sweep Documentary",
+   "tagline": "Instruments & Evidence",
+   "description": "A storm at Parkes, 21 July 1969: a 64-metre dish tipped to its limit holds on and catches the moonwalk for the world.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#193138",
+    "a": "Radar",
+    "b": "Sweep Docume",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:dark-keynote",
+   "name": "Dark Tech Keynote",
+   "tagline": "Screens & Interfaces",
+   "description": "Launch film for Tidy, a fictional app: one buried cursor snaps hundreds of windows back into place.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Screens & Interfaces",
+   "swatch": {
+    "bg": "#351938",
+    "a": "Dark",
+    "b": "Tech Keynote",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:data-physical",
+   "name": "Data Physicalization",
+   "tagline": "Data & Maps",
+   "description": "Twelve years of wind and solar stacked as real plates, spiralling round a walnut dial until solar overtakes.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Data & Maps",
+   "swatch": {
+    "bg": "#19381c",
+    "a": "Data",
+    "b": "Physicalizat",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:dataviz",
+   "name": "Data Storytelling",
+   "tagline": "Data & Maps",
+   "description": "A hundred years of summer temperatures, where the chart itself tells the story.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Data & Maps",
+   "swatch": {
+    "bg": "#19382a",
+    "a": "Data",
+    "b": "Storytelling",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:desktop-flythrough",
+   "name": "Tabletop App Flythrough",
+   "tagline": "Screens & Interfaces",
+   "description": "A cat photo hops across app cards on a sunlit desk, from one phone to a friend's.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Screens & Interfaces",
+   "swatch": {
+    "bg": "#38192d",
+    "a": "Tabletop",
+    "b": "App Flythrou",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:double-exposure",
+   "name": "Double Exposure",
+   "tagline": "Film & Tape",
+   "description": "From the mountains to the sea as night falls: a stag, a wolf, an eagle, a salmon and a whale, each carrying its own place inside its silhouette, until the whale's harbour lands on the real shore.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Film & Tape",
+   "swatch": {
+    "bg": "#193638",
+    "a": "Double",
+    "b": "Exposure",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:engraving",
+   "name": "Copperplate Engraving",
+   "tagline": "Print & Printmaking",
+   "description": "A natural-history plate engraves itself: the burin cuts the copper, the bee builds up line by line, and a watercolour wash brings it to life.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#1c3819",
+    "a": "Copperplat",
+    "b": "Engraving",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:firefly-pointillism",
+   "name": "Firefly Pointillism",
+   "tagline": "Light & Lines",
+   "description": "A firefly's blink is a question: a girl gets her answer as a deer, loses every light in a storm, and asks the whole dark with the last one.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Light & Lines",
+   "swatch": {
+    "bg": "#231938",
+    "a": "Firefly",
+    "b": "Pointillism",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:flat-space-explainer",
+   "name": "Scale Zoom Explainer",
+   "tagline": "Graphic & Type",
+   "description": "A little probe whose eye is a zoom lens fires a dotted sight line at each next stop and takes us from the Milky Way down to a virus.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#193824",
+    "a": "Scale",
+    "b": "Zoom Explain",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:flow-field",
+   "name": "Flow-field Wind Lines",
+   "tagline": "Light & Lines",
+   "description": "Thousands of ink wind lines, computed from the best track, draw Super Typhoon Yagi: the eye opening over the South China Sea, the landfall on Hainan, the spiral coming apart in Vietnam, and a whole week folded into one last line.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Light & Lines",
+   "swatch": {
+    "bg": "#381929",
+    "a": "Flow-field",
+    "b": "Wind Lines",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:game-show",
+   "name": "Rhythm Game Show",
+   "tagline": "Games",
+   "description": "The history of AI as a rhythm game: models take the stage on the beat, and a report card closes the show.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Games",
+   "swatch": {
+    "bg": "#38192c",
+    "a": "Rhythm",
+    "b": "Game Show",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:gilded-illumination",
+   "name": "Gilded Illumination",
+   "tagline": "Traditional Crafts",
+   "description": "In a painted world where only gold shines, the sun goes out; a girl carries the last lamp up the mountain and gives it its light back.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Traditional Crafts",
+   "swatch": {
+    "bg": "#383719",
+    "a": "Gilded",
+    "b": "Illumination",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:glass-product",
+   "name": "Glass Product Render",
+   "tagline": "3D & Miniature",
+   "description": "Unboxing and close-ups of Aura, fictional glass earbuds, in strip-light sweeps and caustics.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#381933",
+    "a": "Glass",
+    "b": "Product Rend",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:halftone-dossier",
+   "name": "Halftone Dossier",
+   "tagline": "Print & Printmaking",
+   "description": "A chubby orange cat stands trial for testing gravity and 4 a.m. parkour, and walks free.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#382319",
+    "a": "Halftone",
+    "b": "Dossier",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:hardcore-info",
+   "name": "Line-Art Cutaway",
+   "tagline": "Line Diagrams",
+   "description": "A phone loses signal when held by the corner; taken apart, its metal frame turns out to be the antenna, cut into pieces your hand can bridge.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#2f1938",
+    "a": "Line-Art",
+    "b": "Cutaway",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:hd-2d",
+   "name": "2.5D Pixel Art",
+   "tagline": "Games",
+   "description": "The lighthouse goes dark; a girl carries the last flame through a night forest and up the storm cliffs.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Games",
+   "swatch": {
+    "bg": "#233819",
+    "a": "2.5D",
+    "b": "Pixel Art",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:hologram-hud",
+   "name": "Sci-fi Hologram HUD",
+   "tagline": "Screens & Interfaces",
+   "description": "An e-bike is scanned into a hologram; target boxes lock onto the battery, motor and brakes.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Screens & Interfaces",
+   "swatch": {
+    "bg": "#38191e",
+    "a": "Sci-fi",
+    "b": "Hologram HUD",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:impasto",
+   "name": "Impasto Oil Painting",
+   "tagline": "Painting & Illustration",
+   "description": "In a grey, rainy square one red umbrella opens, and a waltz paints the whole plaza in colour.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Painting & Illustration",
+   "swatch": {
+    "bg": "#1b1938",
+    "a": "Impasto",
+    "b": "Oil Painting",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:ink-wash",
+   "name": "Chinese Ink Wash",
+   "tagline": "Traditional Crafts",
+   "description": "A swordsman crosses the river on the water and splits the current with a single stroke.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Traditional Crafts",
+   "swatch": {
+    "bg": "#193823",
+    "a": "Chinese",
+    "b": "Ink Wash",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:instruction-manual",
+   "name": "Instruction Manual Art",
+   "tagline": "Line Diagrams",
+   "description": "Two first-timers build a crib from a flat-pack manual, ten steps on one 45° page; step ten was never in the manual.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#382019",
+    "a": "Instructio",
+    "b": "Manual Art",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:ipad-sketch",
+   "name": "Tablet Sketch Explainer",
+   "tagline": "Sketch & Board",
+   "description": "The coffee in your cup turns into a red cherry, then walks back to the cup: ripening, drying, roasting and grinding, one colour change at a time on a single pencil page.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Sketch & Board",
+   "swatch": {
+    "bg": "#192738",
+    "a": "Tablet",
+    "b": "Sketch Expla",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:iso-infographic",
+   "name": "Isometric Infographic",
+   "tagline": "Line Diagrams",
+   "description": "A coffee's journey from the plantation to your hands, across one isometric world.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#241938",
+    "a": "Isometric",
+    "b": "Infographic",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:isometric-picture-book",
+   "name": "Isometric People Scene",
+   "tagline": "3D & Miniature",
+   "description": "Travellers board an isometric plane, and the order shows why one way is nearly twice as fast.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#1f3819",
+    "a": "Isometric",
+    "b": "People Scene",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:kino-montage",
+   "name": "Constructivist Montage",
+   "tagline": "Edit & Documentary",
+   "description": "The Empire State's 1931 brochure credits its builders; the site film and Hine's photos answer: 2,500 a day.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#19382a",
+    "a": "Constructi",
+    "b": "Montage",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:lidar-survey",
+   "name": "LiDAR Survey",
+   "tagline": "Instruments & Evidence",
+   "description": "A laser survey strips the canopy off a Connecticut forest and finds 3.4 km of old farm walls.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#191e38",
+    "a": "LiDAR",
+    "b": "Survey",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:living-screencast",
+   "name": "Mascot Screencast",
+   "tagline": "Screens & Interfaces",
+   "description": "Clawd hops out of the terminal into the Claude app and acts out plan mode and self-checks in one take.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Screens & Interfaces",
+   "swatch": {
+    "bg": "#191d38",
+    "a": "Mascot",
+    "b": "Screencast",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:lowpoly-island",
+   "name": "Low-poly Isometric Island",
+   "tagline": "3D & Miniature",
+   "description": "An island and its village grow tile by tile from an empty sea, each tile a note, into a starry night.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#253819",
+    "a": "Low-poly",
+    "b": "Isometric Is",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:manga-panels",
+   "name": "Manga Panels",
+   "tagline": "Cartoons",
+   "description": "A street photographer chases a running light to the moment the pigeons rise; her pocket camera splits that second into thirty panels.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [
+    "image-generation"
+   ],
+   "group": "Cartoons",
+   "swatch": {
+    "bg": "#193238",
+    "a": "Manga",
+    "b": "Panels",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:map-explainer",
+   "name": "3D Map Explainer",
+   "tagline": "Data & Maps",
+   "description": "From the globe down into the strait a fifth of the world's oil squeezes through: two lanes, a cut through the sea floor, and pipelines that can carry only a fraction of it around.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Data & Maps",
+   "swatch": {
+    "bg": "#303819",
+    "a": "3D",
+    "b": "Map Explaine",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:marker-paper",
+   "name": "Marker on Paper",
+   "tagline": "Sketch & Board",
+   "description": "A felt-tip marker works out how far the horizon is from a beach, then shows that climbing a hundred times higher only lets you see ten times farther.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Sketch & Board",
+   "swatch": {
+    "bg": "#383019",
+    "a": "Marker",
+    "b": "on Paper",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:memphis-diorama",
+   "name": "Memphis Diorama",
+   "tagline": "3D & Miniature",
+   "description": "One river bend, four seasons, one take; each turns when the big tree squats and springs back.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#203819",
+    "a": "Memphis",
+    "b": "Diorama",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:microgame",
+   "name": "Microgame Frenzy",
+   "tagline": "Games",
+   "description": "A clumsy cadet survives a five-second boot camp, faster and faster, until the boss: landing home.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Games",
+   "swatch": {
+    "bg": "#38192d",
+    "a": "Microgame",
+    "b": "Frenzy",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:microscope",
+   "name": "Under the Microscope",
+   "tagline": "Instruments & Evidence",
+   "description": "One continuous move from a liver slide to a single nucleus; two circles, counted pixel by pixel, differ 2.4 times in blue.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#382c19",
+    "a": "Under",
+    "b": "the Microsco",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:midcentury-toon",
+   "name": "Mid-century Cartoon",
+   "tagline": "Cartoons",
+   "description": "A robot vacuum set up in three steps, told like a 1950s classroom film.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Cartoons",
+   "swatch": {
+    "bg": "#19382e",
+    "a": "Mid-centur",
+    "b": "Cartoon",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:neon-tubes",
+   "name": "Neon Tubes",
+   "tagline": "Light & Lines",
+   "description": "A neon cat goes out for the goldfish on the sign at the end of the street, cracks its bowl, and runs the fading fish home through the rain to the goblet on its own sign.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Light & Lines",
+   "swatch": {
+    "bg": "#2d3819",
+    "a": "Neon",
+    "b": "Tubes",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:news-package",
+   "name": "Broadcast News Package",
+   "tagline": "Edit & Documentary",
+   "description": "Four AI stories from one week in a full on-air package: rundown, headline strap, price board, spec card.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#192b38",
+    "a": "Broadcast",
+    "b": "News Package",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:newsreel",
+   "name": "1920s Newsreel",
+   "tagline": "Edit & Documentary",
+   "description": "1926: the papers say the Charleston will ruin America's knees; at Ford's own picnic the kids dance it anyway.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#193837",
+    "a": "1920s",
+    "b": "Newsreel",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:one-bit-dither",
+   "name": "1-bit Dither",
+   "tagline": "Screens & Interfaces",
+   "description": "February 1966: the first close-up of the Moon arrives at an English radio telescope as a newspaper fax, printed one line at a time in two inks, a day early and stretched too tall.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Screens & Interfaces",
+   "swatch": {
+    "bg": "#192838",
+    "a": "1-bit",
+    "b": "Dither",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:one-line",
+   "name": "One-line Drawing",
+   "tagline": "Sketch & Board",
+   "description": "One unbroken line draws a whole life, then the pen passes to a child.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Sketch & Board",
+   "swatch": {
+    "bg": "#283819",
+    "a": "One-line",
+    "b": "Drawing",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:oscilloscope-math",
+   "name": "Oscilloscope Math",
+   "tagline": "Light & Lines",
+   "description": "How do you roll a square out of circles? Spinning circles stack into a square wave, until a dive into one corner finds the 9% spike that never goes away.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Light & Lines",
+   "swatch": {
+    "bg": "#251938",
+    "a": "Oscillosco",
+    "b": "Math",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:paper-lantern",
+   "name": "Paper-cut Lightbox",
+   "tagline": "Traditional Crafts",
+   "description": "An old night train makes its last run, from a snowy mountain halt through a long tunnel to the sea, its lit windows going out one by one at the end of the line.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Traditional Crafts",
+   "swatch": {
+    "bg": "#193834",
+    "a": "Paper-cut",
+    "b": "Lightbox",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:paper-popup",
+   "name": "Paper Pop-up Book",
+   "tagline": "3D & Miniature",
+   "description": "A pop-up book opens on a desk; a sprite named Pip adventures through paper worlds and jumps out into ours.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#2d1938",
+    "a": "Paper",
+    "b": "Pop-up Book",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:papercut-red",
+   "name": "Red Paper-cut",
+   "tagline": "Traditional Crafts",
+   "description": "On New Year's Eve the beast Nian comes to town, and one girl's giant paper-cut lights up the village to scare it off.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Traditional Crafts",
+   "swatch": {
+    "bg": "#1c3819",
+    "a": "Red",
+    "b": "Paper-cut",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:pen-plotter",
+   "name": "Pen Plotter",
+   "tagline": "Line Diagrams",
+   "description": "At night under a desk lamp, a pen plotter draws Mount Qomolangma from real elevation data with four pens, and writes its height last.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#1b3819",
+    "a": "Pen",
+    "b": "Plotter",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:pictogram-motion",
+   "name": "Pictogram Motion",
+   "tagline": "Graphic & Type",
+   "description": "A yellow umbrella left on a bus waits out a sunny day on the lost-property shelf, then opens with 312 others when the storm comes back: objects, vehicles, weather and signs as beat-locked geometric pictograms.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#38192a",
+    "a": "Pictogram",
+    "b": "Motion",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:pip-simulation",
+   "name": "Blob Simulation",
+   "tagline": "Data & Maps",
+   "description": "160 flocked Pips race for beans: the fast ones eat first and run dry first, and after 20 generations the board turns blue.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Data & Maps",
+   "swatch": {
+    "bg": "#192838",
+    "a": "Blob",
+    "b": "Simulation",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:pixel-rpg",
+   "name": "16-bit Pixel RPG",
+   "tagline": "Games",
+   "description": "At the final boss door a hero saves the game, and the save screen replays the whole journey.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Games",
+   "swatch": {
+    "bg": "#191c38",
+    "a": "16-bit",
+    "b": "Pixel RPG",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:pop-art",
+   "name": "Pop Art",
+   "tagline": "Print & Printmaking",
+   "description": "Almost every banana in the shops is one plant, copied: a wall of identical prints, an old banana eaten black by dots, and a wave of colour that turns into many bananas.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#313819",
+    "a": "Pop",
+    "b": "Art",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:precise-mechanism",
+   "name": "Color-Coded Mechanism",
+   "tagline": "Line Diagrams",
+   "description": "A watch with no battery is cut open: its three systems are dyed one by one, the train races when the escapement is pulled out, and one slowed tick lets it all out again.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#2e3819",
+    "a": "Color-Code",
+    "b": "Mechanism",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:printed-long-take",
+   "name": "Scratchboard Long Take",
+   "tagline": "Print & Printmaking",
+   "description": "Red-crowned cranes in a Hokkaido valley, one scratchboard take, counted back from 33 to 1,927.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#193830",
+    "a": "Scratchboa",
+    "b": "Long Take",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:risograph",
+   "name": "Risograph Print",
+   "tagline": "Print & Printmaking",
+   "description": "A Sunday-morning bike ride through the city — bakery, park, riverside — each stop adding an ink until three misregistered plates overprint.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#381c19",
+    "a": "Risograph",
+    "b": "Print",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:rubber-hose",
+   "name": "1930s Rubber Hose Cartoon",
+   "tagline": "Cartoons",
+   "description": "A coffee cup chases a runaway sugar cube around the kitchen, 1930s-cartoon style.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Cartoons",
+   "swatch": {
+    "bg": "#381a19",
+    "a": "1930s",
+    "b": "Rubber Hose ",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:satellite-briefing",
+   "name": "Satellite Briefing",
+   "tagline": "Instruments & Evidence",
+   "description": "A satellite follows the map to the Aral Sea and finds a desert; only the part someone dammed came back.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#382f19",
+    "a": "Satellite",
+    "b": "Briefing",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:scifi-toon",
+   "name": "Sci-Fi Sitcom Toon",
+   "tagline": "Cartoons",
+   "description": "A jaded genius opens a portal just to buy coffee and tumbles through ever-stranger universes.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Cartoons",
+   "swatch": {
+    "bg": "#321938",
+    "a": "Sci-Fi",
+    "b": "Sitcom Toon",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:scratch-film",
+   "name": "Scratch Film",
+   "tagline": "Film & Tape",
+   "description": "A finger-long lanternfish climbs half a kilometre in the dark, hides its shadow with its own lights, and turns out to be one of countless animals rising every night.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Film & Tape",
+   "swatch": {
+    "bg": "#253819",
+    "a": "Scratch",
+    "b": "Film",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:security-xray",
+   "name": "Security X-ray",
+   "tagline": "Instruments & Evidence",
+   "description": "One night at an airport screening console: a power bank, a bottle of water, and six live crabs that move in the CT.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#38191a",
+    "a": "Security",
+    "b": "X-ray",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:shadow-puppet",
+   "name": "Shadow Puppetry",
+   "tagline": "Traditional Crafts",
+   "description": "Ten suns scorch the earth until the archer Hou Yi draws his bow, told with leather puppets on a lit screen.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Traditional Crafts",
+   "swatch": {
+    "bg": "#193823",
+    "a": "Shadow",
+    "b": "Puppetry",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:silent-film",
+   "name": "1920s Silent Film",
+   "tagline": "Film & Tape",
+   "description": "A baker's boy chases a runaway loaf downhill, then breaks it in half for a hungry girl.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Film & Tape",
+   "swatch": {
+    "bg": "#333819",
+    "a": "1920s",
+    "b": "Silent Film",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:silhouette-rhythm",
+   "name": "Silhouette Rhythm",
+   "tagline": "Graphic & Type",
+   "description": "A flock of flamingos moves on every beat, and one young bird is always half a beat late; the ripples the others left on the water teach it the beat.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#192d38",
+    "a": "Silhouette",
+    "b": "Rhythm",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:silkscreen-poster",
+   "name": "Silkscreen Travel Poster",
+   "tagline": "Print & Printmaking",
+   "description": "A traveller crosses the world one full-bleed screen print at a time, a ticket stub counting the distance from home, until the far side turns into the way back.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#381931",
+    "a": "Silkscreen",
+    "b": "Travel Poste",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:sketchnote",
+   "name": "Sketchnote",
+   "tagline": "Sketch & Board",
+   "description": "One bee makes 1/12 of a teaspoon of honey in her life; the pen follows one yellow drop from flower to jar until the whole page is a poster.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Sketch & Board",
+   "swatch": {
+    "bg": "#1d1938",
+    "a": "Sketchnote",
+    "b": "",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:spreadsheet",
+   "name": "Spreadsheet Film",
+   "tagline": "Screens & Interfaces",
+   "description": "The total says treatment B; unhide the stone-size columns and A wins every group. Simpson's paradox told in one sheet, 1 cell = 1 patient.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Screens & Interfaces",
+   "swatch": {
+    "bg": "#383619",
+    "a": "Spreadshee",
+    "b": "Film",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:spy-titles",
+   "name": "60s Spy Title Sequence",
+   "tagline": "Graphic & Type",
+   "description": "Opening titles for an imaginary 1964 spy film: a chase for a stolen key until the shapes lock into the title.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#1a1938",
+    "a": "60s",
+    "b": "Spy Title Se",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:stained-glass",
+   "name": "Stained Glass",
+   "tagline": "Traditional Crafts",
+   "description": "Sunlight crosses a cathedral window from dawn to dusk, waking each pane of a knight-and-dragon tale.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Traditional Crafts",
+   "swatch": {
+    "bg": "#193828",
+    "a": "Stained",
+    "b": "Glass",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:stick-explainer",
+   "name": "Stick-figure Explainer",
+   "tagline": "Sketch & Board",
+   "description": "A chain of hands from you to a stranger: tested with letters in 1967, explained by rings that outgrow the Earth, closed around the globe.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Sketch & Board",
+   "swatch": {
+    "bg": "#381921",
+    "a": "Stick-figu",
+    "b": "Explainer",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:swiss-motion",
+   "name": "Swiss Motion Graphics",
+   "tagline": "Graphic & Type",
+   "description": "A concert poster lays itself out by five Swiss design rules; the fifth is to break just one.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#193830",
+    "a": "Swiss",
+    "b": "Motion Graph",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:teardown",
+   "name": "Exploded Teardown",
+   "tagline": "Line Diagrams",
+   "description": "Half an open-source keyboard comes apart in one orbit, down to the chip, then closes with its real dimensions.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Line Diagrams",
+   "swatch": {
+    "bg": "#38191e",
+    "a": "Exploded",
+    "b": "Teardown",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:telestrator",
+   "name": "Sports Telestrator",
+   "tagline": "Edit & Documentary",
+   "description": "Down 3–0 at half-time, Fenerbahçe scored three in 12 minutes: freeze, draw, split screen, shot map.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#323819",
+    "a": "Sports",
+    "b": "Telestrator",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:text-flash-cuts",
+   "name": "Text Flash Cuts",
+   "tagline": "Graphic & Type",
+   "description": "A letter, a phone call, a wall of windows, thirteen steps: the girl who told him not to look back is always one step closer, until she turns her head.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [
+    "image-generation"
+   ],
+   "group": "Graphic & Type",
+   "swatch": {
+    "bg": "#38192d",
+    "a": "Text",
+    "b": "Flash Cuts",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:thermal-camera",
+   "name": "Thermal Camera",
+   "tagline": "Instruments & Evidence",
+   "description": "A thermal camera circles an old apartment block on a snowy night: a leaking window, pipes inside the walls, a cat asleep on a warm bonnet, and the same block a year after its retrofit.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Instruments & Evidence",
+   "swatch": {
+    "bg": "#211938",
+    "a": "Thermal",
+    "b": "Camera",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:tilt-shift",
+   "name": "Tilt-Shift Miniature",
+   "tagline": "3D & Miniature",
+   "description": "Morning rush hour in a town that looks like a model: traffic, trains and tiny people.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "3D & Miniature",
+   "swatch": {
+    "bg": "#2b3819",
+    "a": "Tilt-Shift",
+    "b": "Miniature",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:transit-map",
+   "name": "Transit Map",
+   "tagline": "Data & Maps",
+   "description": "A printed metro map grows from one 6 km line in 1993 to 21 lines and 906 km.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Data & Maps",
+   "swatch": {
+    "bg": "#381919",
+    "a": "Transit",
+    "b": "Map",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:ukiyoe",
+   "name": "Ukiyo-e",
+   "tagline": "Traditional Crafts",
+   "description": "A traveller walks toward a distant mountain; every shot is a woodblock print, a great wave at the climax, the mountain and the whole scroll at the end.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Traditional Crafts",
+   "swatch": {
+    "bg": "#192638",
+    "a": "Ukiyo-e",
+    "b": "",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:urban-sketch",
+   "name": "Urban Sketch · Pen & Wash",
+   "tagline": "Painting & Illustration",
+   "description": "A park that is only a pen sketch; wherever the wind carries her straw hat, colour follows.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Painting & Illustration",
+   "swatch": {
+    "bg": "#201938",
+    "a": "Urban",
+    "b": "Sketch Pen &",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:vintage-collage",
+   "name": "Vintage Engraving Collage",
+   "tagline": "Print & Printmaking",
+   "description": "A 1918 airmail sheet printed with its plane upside down: bought for $24, cut up and scattered, and number 66 is still missing.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#193823",
+    "a": "Vintage",
+    "b": "Engraving Co",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:visual-investigation",
+   "name": "Visual Investigation",
+   "tagline": "Edit & Documentary",
+   "description": "Newsreel, photos, testimony and the 1937 inquiry on one clock: five sources point to the same spot.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Edit & Documentary",
+   "swatch": {
+    "bg": "#19381c",
+    "a": "Visual",
+    "b": "Investigatio",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:watercolor",
+   "name": "Watercolor Brush",
+   "tagline": "Painting & Illustration",
+   "description": "Follow the rain from Australia's red desert heart to its green coast in one unbroken painted walk.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Painting & Illustration",
+   "swatch": {
+    "bg": "#38191a",
+    "a": "Watercolor",
+    "b": "Brush",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:white-model",
+   "name": "Projection-Mapped Model",
+   "tagline": "Data & Maps",
+   "description": "A projector paints Rotterdam's white model layer by layer, from the 1940 gap to today's towers.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Data & Maps",
+   "swatch": {
+    "bg": "#193338",
+    "a": "Projection",
+    "b": "Model",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:whiteboard",
+   "name": "Whiteboard Explainer",
+   "tagline": "Sketch & Board",
+   "description": "How your phone knows where you are: GPS, atomic clocks, and the 38 microseconds relativity adds every day.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Sketch & Board",
+   "swatch": {
+    "bg": "#381924",
+    "a": "Whiteboard",
+    "b": "Explainer",
+    "glow": false
+   }
+  },
+  {
+   "id": "lemo:woodcut",
+   "name": "Woodcut Print",
+   "tagline": "Print & Printmaking",
+   "description": "A village spends a whole winter casting one bell; the first time it rings, the snow stops.",
+   "status": "ready",
+   "defaultMood": "upbeat",
+   "defaultFonts": {
+    "primary": "Inter",
+    "secondary": "Inter"
+   },
+   "needs": [],
+   "group": "Print & Printmaking",
+   "swatch": {
+    "bg": "#192038",
+    "a": "Woodcut",
+    "b": "Print",
+    "glow": false
+   }
+  }
+ ]
 }

@@ -397,7 +397,7 @@ async function watchCompress(){try{const c=await (await fetch('/compress')).json
 /* styles */
 const SW=s=>`<div class="pic" style="background:${s.swatch?.bg||'#222'};color:${s.swatch?.dark===false?'#111':'#fff'}">${esc(s.swatch?.a||s.name)}<br>${esc(s.swatch?.b||'')}</div>`;
 function refresh(){try{updSummary()}catch(e){}const n=refs().length,ok=S.video&&!S.video.opt&&(!S.server||S.video.file)&&$('#prompt').value.trim().length>3&&$('#prompt').value.trim().length>3;
- $('#create').disabled=!ok||S.sent;$('#hint').textContent=ok?(n?`Cloning ${n} reference${n>1?'s':''} onto your footage`:'Claude picks the style for you'):(!S.video?'Add your footage':S.video.opt?'Making your video lighter…':'Write a prompt');
+ $('#create').disabled=!ok||S.sent;$('#hint').textContent=ok?(n?`Matching your reference${n>1?'s':''} to the closest of 99 styles`:'Claude picks one of 99 styles for you'):(!S.video?'Add your footage':S.video.opt?'Making your video lighter…':'Write a prompt');
  localStorage.setItem('propcut_v2',JSON.stringify({prompt:$('#prompt').value,agent:$('#agent').value,broker:$('#broker').value,phone:$('#phone').value,handle:$('#handle').value,c1:$('#c1').value,platform:$('#platform').value}))}
 ['prompt','agent','broker','phone','handle','c1','platform'].forEach(i=>$('#'+i).addEventListener('input',refresh));
 

@@ -1,8 +1,8 @@
 {
  "files": {
   "CHANGELOG.md": "8fb9e6c08b6ee9237da4430c3a751043cbdc4c142654e4355e5643429b719458",
-  "SKILL.md": "bb108afe478ff4c4e06ed3070c4d71e81b3f269d8254581e010fb55fc5c07e87",
-  "VERSION": "d0176718bd214ce8474c06ed61c395ca113fdfc2acdd86d9aa9933b40d9b561e",
+  "SKILL.md": "cc232862850ca21caff648e6ff9bbecba7520449f57b6a341fd09fc9de01a1f8",
+  "VERSION": "9330aed58d10936f589760929172cc76c9d8b14ef40ee8f63f05d822ae2e14d7",
   "references/copywriting.md": "e343037ba9c44a159218dbe7c27ccec2c2b6fba098940b834861d5eec6b9d963",
   "references/graphics.md": "e6e3d38337d1e2ad483ae124a0b7eaa4536145e4aa688841dd34d0fcbff254ed",
   "references/pro-editor-spec.md": "c9f8d286480d9604037c2c58429c9311fd47e4aa3e6b40f214f865ea8c612076",
@@ -42,7 +42,7 @@
   "scripts/sig25519.py": "f2451f625686e9cc6df6bc4778f61d0ee6e53d11c1f041617bb0dd3ecfab2145",
   "scripts/sound.default.json": "81bd3f212fc51690c45493924b38bb2e2e5523a3e2de9571db308d4f25b774ce",
   "scripts/style_art.py": "b8d49b17d2baa7f0a02f0826671875b35cd74f14998b3d735842345ebdc34794",
-  "scripts/style_pack.py": "770e87da0f01ff34a8f9fb2f81f4e109561f7c64788b06153cd4c05bf90a35b2",
+  "scripts/style_pack.py": "e434bcff0e348a2722796ca7664c73976edf065f28a3fabe897f6c6b1c959e64",
   "scripts/suggest_broll.py": "14f4e4fb17d448ab93d1b5451e904fe6006170da01672a06d14c6d57119755c6",
   "scripts/transcribe.py": "1c60a47043b684c3aeec11b0a46eccf4b4f931ae54e1453cea8b1439aeb919fc",
   "scripts/voice_clean.py": "62e991e1ae5273db22660503a012b8be36319f1419e59eeedcc97fb367e73d56",
@@ -61,10 +61,10 @@
   "ui/index.html": "4fb2b7683ec5c8b34fefbdb7ab62b38f9b59964f2f1598ff80fe7d4293406c24",
   "ui/propcut_icon.png": "71e25499806f251b94cf72b8ff465d67a79a657026ae12f7f8e2945315e5fcc1",
   "ui/propcut_logo.png": "6691af8c8bb5138327d2db4b5397dded583e5bc281ab8c68316828919bf61c8e",
-  "ui/styles.json": "94e637f59d6e25e9310682f26b36dd9befdaa075fb2b22386c70316017a7fbb4",
+  "ui/styles.json": "6f9338d95af495176dbca17818a0ae3e96574d8242ccf37b52a957b1a5a29b02",
   "ui/terms.html": "3e356ea1933757a0f3ea20957c2fe5dda0b31fbc6380a2bfca4e0065ffb76425",
   "ui/v2.html": "0165293c60e172fb26c130a9ff75e3cb0123486871ec8d7dd4946ac28ef4ffe6",
-  "ui/v2b.html": "01ab0622220c871da0f3bfd2bf9ec12740a949848f053148e64068ce7ce6d041"
+  "ui/v2b.html": "1e3eb86f37fa546200a1d3b25df8b6e8b810ca695f048f9c7a65e4b41026c71b"
  },
- "version": "0.7.2"
+ "version": "0.8.0"
 }

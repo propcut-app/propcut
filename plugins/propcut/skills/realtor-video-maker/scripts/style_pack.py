@@ -104,7 +104,9 @@ JS = {
 def html(style, dur, brand=None, chest=1260):
     if style == "violetpop":      # numbered glass orbs sit on the chest as a small pyramid (1 and 2 side by side, 3 below), like the reference
         pos = [(430, chest - 420), (650, chest - 420), (540, chest - 270)]
-        return '<div id="vglow" class="clip" data-start="0" data-duration="%s" data-track-index="93"></div>' % dur + "".join('<div id="orb%d" class="orb clip" data-start="0" data-duration="%s" data-track-index="%d" style="left:%dpx;top:%dpx">%d</div>' % (k, dur, 94 - k, pos[k][0], pos[k][1], k + 1) for k in range(3))
+        _glow = '<div id="vglow" class="clip" data-start="0" data-duration="%s" data-track-index="93"></div>' % dur
+        if (brand or {}).get("orbs") is False: return _glow       # the numbered orbs only make sense for numbered tips; brief.brand.orbs = false switches them off
+        return _glow + "".join('<div id="orb%d" class="orb clip" data-start="0" data-duration="%s" data-track-index="%d" style="left:%dpx;top:%dpx">%d</div>' % (k, dur, 94 - k, pos[k][0], pos[k][1], k + 1) for k in range(3))
     if style in ("podcastgold", "noirdoc"):
         return '<div id="vig" class="clip" data-start="0" data-duration="%s" data-track-index="94"></div>' % dur
     if style == "cyantour":

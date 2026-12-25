@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0
+- Every video is now made with the Lemo-Opuscar library: the style list is its 99 styles (ids `lemo:<folder>`), and the skill sends video making to the `lemo-opuscar` skill instead of PropCut's own styles. The 40 earlier PropCut styles are gone from the style list. The page hint now says Claude picks one of 99 styles.
+
 ## 0.7.2
 - Create my video could stay greyed out after a brief that Claude had not picked up yet (for example one sent before Claude Code was connected). The page now treats such a brief as not sent, and choosing a new video always unlocks the button again.
 
