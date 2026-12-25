@@ -1,6 +1,6 @@
 {
   "name": "propcut",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "license": "SEE LICENSE IN LICENSE",
   "description": "Realtor video maker: raw footage + a prompt in, a finished reel out, with a browser interface and scene-by-scene revision.",
   "author": {

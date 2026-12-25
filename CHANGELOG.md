@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2
+- Create my video could stay greyed out after a brief that Claude had not picked up yet (for example one sent before Claude Code was connected). The page now treats such a brief as not sent, and choosing a new video always unlocks the button again.
+
 ## 0.7.1
 - The Create my video button moved from the top bar to the left step list, directly under Brand and editing, with its hint underneath. Render final video stays in the top bar.
 

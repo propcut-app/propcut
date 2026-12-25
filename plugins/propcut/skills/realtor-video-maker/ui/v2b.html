@@ -384,7 +384,7 @@ const put=(blob,name,cb)=>new Promise((ok,no)=>{const x=new XMLHttpRequest();x.o
 $('#drop').onclick=()=>$('#file').click();
 ['dragover','dragenter'].forEach(t=>$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.add('on')}));['dragleave','drop'].forEach(t=>$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.remove('on')}));
 $('#drop').addEventListener('drop',e=>take(e.dataTransfer.files[0]));$('#file').onchange=e=>take(e.target.files[0]);
-async function take(f){if(!f)return;const url=URL.createObjectURL(f);$('#vv').src=url;$('#vid').classList.add('on');$('#vn').textContent=f.name;$('#vs').textContent='Uploading…';
+async function take(f){if(!f)return;S.sent=false;const url=URL.createObjectURL(f);$('#vv').src=url;$('#vid').classList.add('on');$('#vn').textContent=f.name;$('#vs').textContent='Uploading…';
  S.video={name:f.name,size:f.size};$('#vv').onloadedmetadata=()=>{Object.assign(S.video,{duration:$('#vv').duration,width:$('#vv').videoWidth,height:$('#vv').videoHeight})};refresh();
  if(S.server){try{const r=await put(f,f.name,p=>{$('#vb').style.width=Math.round(p*100)+'%'});S.video.file=r.saved.split('/').pop();$('#vs').textContent='Uploaded';S.video.opt=true;refresh();watchCompress()}catch(e){$('#vs').textContent='Upload failed';S.video=null}}else $('#vs').textContent='Preview only: open the interface through the PropCut launcher to upload.';refresh()}
 
@@ -459,7 +459,7 @@ $('#revGo').onclick=async()=>{const t=$('#rev').value.trim(),fs=ATT_G.files.filt
  refresh();if(S.server)pollRefs();
  /* reopened or reloaded after sending: go straight back to the progress, plan, draft and final video */
  try{const st=await (await fetch('/state')).json();const pg=await (await fetch('/progress')).json();
-  if(st.brief&&st.brief.mode==='prompt'&&pg.step&&pg.step!=='none'){S.sent=true;if(st.brief.prompt)$('#prompt').value=st.brief.prompt;if(st.brief.video)$('#vn').textContent=st.brief.video.name;
+  if(st.brief&&st.brief.mode==='prompt'&&pg.step&&pg.step!=='none'&&pg.step!=='received'){S.sent=true;if(st.brief.prompt)$('#prompt').value=st.brief.prompt;if(st.brief.video)$('#vn').textContent=st.brief.video.name;
    const sb=await (await fetch('/storyboard')).json();planApproved=sb.state==='approved';setM('scenes');refresh();work();0}}catch(e){}})();
 
 /* ===== scene preview reel: real frames of every scene in the built draft ===== */

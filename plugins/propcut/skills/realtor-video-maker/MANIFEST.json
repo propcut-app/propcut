@@ -2,7 +2,7 @@
  "files": {
   "CHANGELOG.md": "8fb9e6c08b6ee9237da4430c3a751043cbdc4c142654e4355e5643429b719458",
   "SKILL.md": "bb108afe478ff4c4e06ed3070c4d71e81b3f269d8254581e010fb55fc5c07e87",
-  "VERSION": "902311c7bb38fa1658ff403def6158ee7378fe9d6e2e284fa1c38735c31bd30b",
+  "VERSION": "d0176718bd214ce8474c06ed61c395ca113fdfc2acdd86d9aa9933b40d9b561e",
   "references/copywriting.md": "e343037ba9c44a159218dbe7c27ccec2c2b6fba098940b834861d5eec6b9d963",
   "references/graphics.md": "e6e3d38337d1e2ad483ae124a0b7eaa4536145e4aa688841dd34d0fcbff254ed",
   "references/pro-editor-spec.md": "c9f8d286480d9604037c2c58429c9311fd47e4aa3e6b40f214f865ea8c612076",
@@ -64,7 +64,7 @@
   "ui/styles.json": "94e637f59d6e25e9310682f26b36dd9befdaa075fb2b22386c70316017a7fbb4",
   "ui/terms.html": "3e356ea1933757a0f3ea20957c2fe5dda0b31fbc6380a2bfca4e0065ffb76425",
   "ui/v2.html": "0165293c60e172fb26c130a9ff75e3cb0123486871ec8d7dd4946ac28ef4ffe6",
-  "ui/v2b.html": "a3c4f20be63c2e8f182f7a5526f1f402f444ad1a312199404aa9ee3b73a583ef"
+  "ui/v2b.html": "01ab0622220c871da0f3bfd2bf9ec12740a949848f053148e64068ce7ce6d041"
  },
- "version": "0.7.1"
+ "version": "0.7.2"
 }
