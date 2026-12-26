@@ -30,4 +30,7 @@ f.write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")
 if a.state == "draft":      # real preview frames of every scene for the interface (best effort)
     try: subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("scene_snaps.py")), str(P)], timeout=300)
     except Exception as e: print("scene previews skipped:", e)
+if a.state == "ready":      # the look of this film is kept in the realtor's own library, by itself
+    try: sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import library; library.record_film(a.project)
+    except Exception as ex: print("library not updated:", ex)
 print(f"result.json: {a.state}" + (f" -> {doc['file']}" if doc.get("file") and a.state == "ready" else ""))

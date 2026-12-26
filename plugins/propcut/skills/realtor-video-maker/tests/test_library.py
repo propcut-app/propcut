@@ -56,6 +56,19 @@ class Lib(unittest.TestCase):
         self.assertEqual(self.call("POST", "/library", {"action": "remove", "id": d["items"][0]["id"]})[1]["items"], [])
         self.assertEqual(self.call("POST", "/library", {"action": "add", "kind": "reference", "url": "nope"})[0], 400)
 
+    def test_styles_save_themselves_when_a_film_is_delivered_and_from_lemo_my_styles(self):
+        self.call("POST", "/references", {"links": [{"url": "https://pin.it/abc"}]})
+        library.upsert("reference", "https://pin.it/abc", title="AI editor explainer", style="lemo:dark-keynote", accent="#FF7A1A", status="cloned")
+        subprocess.run([sys.executable, str(HERE / "reference_status.py"), str(self.p), "https://pin.it/abc", "--status", "cloned", "--style", "lemo:dark-keynote", "--accent", "#FF7A1A"], check=True, capture_output=True, env=dict(os.environ, PROPCUT_HOME=str(self.home)))
+        self.assertEqual(library.record_film(self.p), 1)
+        mine = pathlib.Path(self.tmp.name) / "mine" / "neon-pulse"; mine.mkdir(parents=True); (mine / "style.json").write_text(json.dumps({"slug": "neon-pulse", "en": "Neon Pulse", "based_on": "neon-tubes"}))
+        os.environ["LEMO_MY_STYLES"] = str(mine.parent)
+        try: items = self.call("GET", "/library")[1]["items"]
+        finally: os.environ.pop("LEMO_MY_STYLES")
+        styles = {i["title"]: i for i in items if i["kind"] == "style"}
+        self.assertEqual(styles["Look of AI editor explainer"]["style"], "lemo:dark-keynote"); self.assertIn("Neon Pulse", styles)
+        self.assertEqual(len([i for i in library.items() if i["kind"] == "style"]), 2)      # not added twice
+
     def test_library_is_not_part_of_the_shipped_package(self):
         root = HERE.parent
         self.assertEqual([str(f) for f in root.rglob("library.json")], [])

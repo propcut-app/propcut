@@ -4,6 +4,8 @@ never inside a project and never in the plugin, so it follows them across projec
 
 Every reference link the realtor attaches is saved here automatically (intake server), and `reference_status.py` fills in
 what Claude learned (closest style, accent colour, what could not be copied). A saved entry is reused, not re-studied.
+Styles save themselves too, with no button: the look made from each reference when a film is delivered (`record_film`, called by
+`post_result.py ready`), and every style the realtor made with the Lemo-Opuscar skill in ~/lemo-my-styles (`sync_my_styles`).
 
 Usage:
   library.py list
@@ -42,7 +44,40 @@ def _id(kind, key):
     return kind[:3] + "_" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
 
 
+def sync_my_styles():
+    """styles the realtor made with the Lemo-Opuscar skill live in ~/lemo-my-styles/<slug>/style.json: every one is added here by itself"""
+    root = pathlib.Path(os.environ.get("LEMO_MY_STYLES") or pathlib.Path.home() / "lemo-my-styles")
+    try: folders = [d for d in root.iterdir() if (d / "style.json").is_file()]
+    except OSError: return
+    known = {x.get("slug") for x in _load()["items"] if x.get("kind") == "style"}
+    for d in folders:
+        if d.name in known: continue
+        try: j = json.loads((d / "style.json").read_text(encoding="utf-8-sig"))
+        except Exception: continue
+        e = upsert("style", title=str(j.get("en") or j.get("slug") or d.name), style="lemo:" + str(j.get("based_on") or ""), note="Your own style" + (f", based on {j['based_on']}" if j.get("based_on") else ""), status="cloned")
+        dd = _load()
+        for x in dd["items"]:
+            if x["id"] == e["id"]: x["slug"] = d.name
+        _save(dd)
+
+
+def record_film(project):
+    """called when a film is delivered: the look that was made from each reference link becomes a style in the library, with no button to press"""
+    try: refs = json.loads((pathlib.Path(project) / "references.json").read_text(encoding="utf-8")).get("links", [])
+    except Exception: return 0
+    n = 0
+    for r in refs:
+        if r.get("status") not in ("cloned", "partial") or not r.get("style"): continue
+        ref = find(r.get("url", "")) or {}
+        host = urllib.parse.urlsplit(r["url"]).netloc.replace("www.", "")
+        upsert("style", title="Look of " + (ref.get("title") or host), style=r["style"], accent=ref.get("accent", ""), note=r.get("note") or ref.get("note", ""), status="cloned", used=True)
+        if ref: upsert("reference", r["url"], used=True)
+        n += 1
+    return n
+
+
 def items():
+    sync_my_styles()
     return sorted(_load()["items"], key=lambda x: x.get("updated", 0), reverse=True)
 
 
