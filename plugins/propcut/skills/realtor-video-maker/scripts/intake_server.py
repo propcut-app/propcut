@@ -16,6 +16,7 @@ Serves ui/index.html on http://127.0.0.1:<port> and stores what the realtor give
   POST /help                                          landing-page Help form: saved to ~/PropCut-Video/help/help_messages.jsonl, emailed when smtp.json exists
   GET /edl, POST /edl                                 proposed cuts (work/edl.json) for the review panel; POST changes only the enabled flags
   GET /broll                                          broll_suggestions.json
+  GET/POST /library                                   your own library of reference links and styles (~/.propcut/library.json, never inside a project)
   GET/POST /references                                reference links to clone ({"links":[{"url","clone"}]}) <-> <project>/references.json (Claude writes the status of each)
 Binds to 127.0.0.1 only (your footage stays on the computer; the pages themselves load fonts and an animation library from the internet), accepts only these kinds, and never writes outside <project>/uploads.
 Claude then reads <project>/brief.json. Stop the server with Ctrl+C or by killing the process that started it.
@@ -26,6 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = pathlib.Path(__file__).resolve().parent
 import threading
 import activity as ACT
+import library as LIB
 REBUILD_LOCK = threading.Lock()
 REBUILD_STATE = {"busy": False}
 UI = HERE.parent / "ui" / "index.html"
@@ -59,6 +61,8 @@ def save_refs(project, links):
     for x in (links or [])[:8]:
         u = str((x.get("url") if isinstance(x, dict) else x) or "").strip()[:500]
         if not re.match(r"https?://[^\s]+$", u): continue
+        try: LIB.upsert("reference", u)      # every link the realtor attaches is kept in their own library
+        except Exception: pass
         o = dict(old.get(u) or {"status": "new"}); o["url"] = u; o["clone"] = not (isinstance(x, dict) and x.get("clone") is False)
         out.append(o)
     project.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps({"links": out}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -220,6 +224,8 @@ def make_handler(project):
                 te = project / "work/transcript_edit.txt"
                 if self.path.startswith("/edl") and te.exists(): d_["transcript_edit"] = te.read_text(encoding="utf-8")
                 return self.send(200, d_)
+            if self.path.split("?")[0] == "/library":
+                return self.send(200, {"items": LIB.items()})
             if self.path.split("?")[0] == "/references":
                 f = project / "references.json"
                 return self.send(200, json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"links": []})
@@ -361,6 +367,16 @@ def make_handler(project):
 
         def do_POST(self):
             if not self.guard(): return
+            if self.path == "/library":      # {"action":"add","kind":"style","title","style","accent","note"} | {"action":"remove","id"}
+                n = int(self.headers.get("Content-Length", 0))
+                if n <= 0 or n > 20_000: return self.send(413, {"error": "empty or too large"})
+                try: data = json.loads(self.rfile.read(n)); assert isinstance(data, dict)
+                except Exception: return self.send(400, {"error": "invalid json"})
+                try:
+                    if data.get("action") == "remove": LIB.remove(str(data.get("id", ""))[:40])
+                    else: LIB.upsert(data.get("kind", "reference"), str(data.get("url", "")), str(data.get("title", "")), str(data.get("style", "")), str(data.get("accent", "")), str(data.get("note", "")), "saved")
+                except ValueError as ex: return self.send(400, {"error": str(ex)})
+                return self.send(200, {"items": LIB.items()})
             if self.path == "/help":      # landing page Help form: {"name","email","message"}. Always saved to disk, emailed too when smtp.json exists
                 n = int(self.headers.get("Content-Length", 0))
                 if n <= 0 or n > 20_000: return self.send(413, {"error": "empty or too large"})

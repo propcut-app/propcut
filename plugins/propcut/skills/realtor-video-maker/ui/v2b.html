@@ -37,6 +37,10 @@ textarea:focus,input:focus{background:#fff;border-color:var(--black)}
 .ref label{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}
 .ref input[type=checkbox]{width:20px;height:20px;accent-color:#111410}
 .x{background:none;border:0;font-size:26px;cursor:pointer;color:var(--mute);line-height:1}
+.lib{margin-top:18px}.lib h4{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.li b{display:block;font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li small{display:block;font-size:13px;font-weight:600;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li button{border:0;border-radius:30px;padding:8px 14px;font:800 14px var(--f);cursor:pointer;background:var(--black);color:var(--lime)}.li button.x{background:transparent;color:var(--mute);font-size:20px;padding:4px 10px}
 .st{grid-column:1/-1;font-size:14px;font-weight:700;margin:-6px 0 4px 6px;color:var(--mute)}
 .st.cloned{color:var(--ok)}.st.failed{color:var(--bad)}.st.partial{color:#a86a00}
 .btn{border:0;border-radius:40px;padding:15px 28px;font-weight:800;font-size:17px;cursor:pointer;min-height:52px}
@@ -308,6 +312,7 @@ html[data-theme=dark] .ccpill .ccchip{color:#eef1e6}
   <div class="sub">Paste links to videos whose editing you want copied: typography, animation, layout, colors, sound, pacing. Instagram, TikTok, YouTube, Pinterest or any page with the video.</div>
   <div id="refs"></div>
   <button class="btn w" id="addRef" type="button">+ Add a link</button>
+  <div class="lib" id="lib" style="display:none"><h4>Your library</h4><div id="libList"></div><div class="sub" style="margin-top:6px">Every link you add is saved here, with the style it was matched to, so you can use it again without Claude studying it twice.</div></div>
   <div class="msg" id="rmsg"></div>
  </section>
    <section class="blk" data-s="4">
@@ -374,8 +379,16 @@ function showSt(d,x){const e=d.querySelector('.st');if(!x||x.status==='new'||!x.
  const L={analyzing:'Claude is studying this video…',cloned:'Cloned in full',partial:'Cloned, with some parts missing',failed:'Could not open this link'}[x.status]||x.status;
  e.style.display='block';e.className='st '+x.status;e.textContent=L+(x.note?' — '+x.note:'')+(x.style?'  ·  style: '+x.style:'')}
 function refs(){return[...document.querySelectorAll('.ref')].map(d=>({url:d.querySelector('input[type=url]').value.trim(),clone:d.querySelector('input[type=checkbox]').checked})).filter(r=>/^https?:\/\/\S+$/.test(r.url))}
-async function saveRefs(){if(!S.server)return;try{await fetch('/references',{method:'POST',body:JSON.stringify({links:refs()})})}catch(e){}}
+async function saveRefs(){if(!S.server)return;try{await fetch('/references',{method:'POST',body:JSON.stringify({links:refs()})});loadLib()}catch(e){}}
 $('#addRef').onclick=()=>{addRef();$('#refs').lastChild.querySelector('input').focus()};
+/* your library: every link ever attached, kept on this computer */
+function libName(x){if(x.title)return x.title;try{const u=new URL(x.url);return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')}catch(e){return x.url||x.id}}
+async function loadLib(){if(!S.server)return;let items=[];try{items=(await (await fetch('/library')).json()).items||[]}catch(e){}
+ $('#lib').style.display=items.length?'block':'none';
+ $('#libList').innerHTML=items.map(x=>`<div class="li" data-id="${esc(x.id)}"><div><b>${esc(libName(x))}</b><small>${x.kind==='style'?'Style':'Reference'}${x.style?' · '+esc(String(x.style).replace(/^lemo:/,'')):''}${x.accent?' · '+esc(x.accent):''}${x.note?' · '+esc(x.note):''}</small></div>${x.url?'<button class="use" type="button">Use</button>':'<span></span>'}<button class="x" type="button" title="Remove from library">×</button></div>`).join('');
+ [...document.querySelectorAll('#libList .li')].forEach(r=>{const x=items.find(i=>i.id===r.dataset.id);
+  const u=r.querySelector('.use');if(u)u.onclick=()=>{if(![...document.querySelectorAll('.ref input[type=url]')].some(i=>i.value.trim()===x.url)){const e=[...document.querySelectorAll('.ref')].find(d=>!d.querySelector('input[type=url]').value.trim());if(e)e.remove();addRef(x.url,true);saveRefs();refresh()}};
+  r.querySelector('.x').onclick=async()=>{await fetch('/library',{method:'POST',body:JSON.stringify({action:'remove',id:x.id})});loadLib()}})}
 async function pollRefs(){try{const d=await (await fetch('/references')).json();(d.links||[]).forEach(x=>{const row=[...document.querySelectorAll('.ref')].find(r=>r.querySelector('input[type=url]').value.trim()===x.url);if(row)showSt(row,x)})}catch(e){}
  setTimeout(pollRefs,3000)}
 
@@ -456,7 +469,7 @@ $('#revGo').onclick=async()=>{const t=$('#rev').value.trim(),fs=ATT_G.files.filt
  try{const p=JSON.parse(localStorage.getItem('propcut_v2')||'{}');Object.keys(p).forEach(k=>{if($('#'+k))$('#'+k).value=p[k]})}catch(e){}
  try{const d=await (await fetch('/references')).json();(d.links||[]).forEach(x=>addRef(x.url,x.clone!==false,x))}catch(e){}
  if(!$('#refs').firstChild)addRef();
- refresh();if(S.server)pollRefs();
+ refresh();if(S.server){pollRefs();loadLib()}
  /* reopened or reloaded after sending: go straight back to the progress, plan, draft and final video */
  try{const st=await (await fetch('/state')).json();const pg=await (await fetch('/progress')).json();
   if(st.brief&&st.brief.mode==='prompt'&&pg.step&&pg.step!=='none'&&pg.step!=='received'){S.sent=true;if(st.brief.prompt)$('#prompt').value=st.brief.prompt;if(st.brief.video)$('#vn').textContent=st.brief.video.name;
@@ -467,16 +480,16 @@ const KINDS={aroll:'You + type',broll_full:'Full-screen B-roll',broll_split:'Spl
 const ZOOMS={none:'No zoom',in:'Punch in',out:'Zoom out',pulse:'Pulse'};
 const $$=s=>[...document.querySelectorAll(s)];
 const REEL={notes:{},att:{},i:0,snaps:null,doc:null,live:false,raf:0,t0:0,tStart:0,sig:''};
-async function loadReel(){try{const [r1,r2]=await Promise.all([fetch('/build/snaps/index.json?'+Date.now()),fetch('/storyboard')]);if(!r1.ok)throw 0;const sn=await r1.json(),doc=await r2.json();
-  const sig=String(sn.built)+'|'+doc.revision;if(sig===REEL.sig)return;REEL.sig=sig;REEL.snaps=sn;REEL.doc=doc;drawReel()}catch(e){}}
-function snapOf(s){return REEL.snaps&&REEL.snaps.scenes&&REEL.snaps.scenes[s.id]?'/build/'+REEL.snaps.scenes[s.id].file+'?v='+Math.floor(REEL.snaps.built||0):''}
+async function loadReel(){try{const [r1,r2]=await Promise.all([fetch('/build/snaps/index.json?'+Date.now()),fetch('/storyboard')]);const doc=await r2.json();let sn=null;if(r1.ok)sn=await r1.json();else if(doc&&doc.scenes&&doc.scenes.some(x=>x.thumb))sn={built:0,film:true,scenes:{}};if(!sn)throw 0;
+  const sig=String(sn.built)+'|'+doc.revision+'|'+(doc.scenes||[]).map(x=>x.thumb||'').join(',');if(sig===REEL.sig)return;REEL.sig=sig;REEL.snaps=sn;REEL.doc=doc;drawReel()}catch(e){}}
+function snapOf(s){if(REEL.snaps&&REEL.snaps.scenes&&REEL.snaps.scenes[s.id])return '/build/'+REEL.snaps.scenes[s.id].file+'?v='+Math.floor(REEL.snaps.built||0);return REEL.snaps&&REEL.snaps.film&&s.thumb?'/'+s.thumb:''}
 function sceneChips(s){const out=[];(s.overlays||[]).forEach(o=>{if(o.type=='copy'){[o.lead,o.key,o.tail].forEach((t,j)=>t&&out.push([t,j==1]))}else if(o.type=='chip')out.push([o.text,false]);else if(o.type=='search')out.push(['search: '+o.query,false]);else if(o.type=='photo')out.push(['photo: '+(o.caption||''),false])});
  const m=s.media&&s.media.spec;if(m){[m.lead,m.name,m.big,m.tail].forEach((t,j)=>t&&out.push([t,j==1]));(m.cards||[]).forEach(c=>c.sm&&out.push([c.sm,false]));if(m.from){out.push([m.from.big,true]);out.push([m.to.big,true])}}
  (s.onscreen||[]).forEach(o=>o.text&&out.push([o.text,o.role=='keyword'||o.role=='hook']));return out.slice(0,9)}
 function reelScenes(){const d=REEL.doc;return d&&d.scenes?d.scenes.filter(s=>!s.removed&&snapOf(s)):[]}
 function drawReel(){const box=$('#reel'),sc=reelScenes();if(!sc.length){box.hidden=true;return}
  box.hidden=false;$('#tabScenes').disabled=false;if(!window.__autoScenes){window.__autoScenes=1;setM('scenes')}REEL.i=Math.max(0,Math.min(REEL.i,sc.length-1));const total=sc[sc.length-1].end-sc[0].start;
- $('#rmeta').innerHTML=`<span class="rpill ac">${sc.length} scenes</span><span class="rpill">${total.toFixed(0)} s</span><span class="rpill">real frames from your draft</span>`;
+ $('#rmeta').innerHTML=`<span class="rpill ac">${sc.length} scenes</span><span class="rpill">${total.toFixed(0)} s</span><span class="rpill">${REEL.snaps&&REEL.snaps.film?'frames from your finished video':'real frames from your draft'}</span>`;
  $('#rbar').innerHTML=sc.map((s,k)=>`<a data-i="${k}" class="${/card|cta/.test(s.kind)?'c':/broll/.test(s.kind)?'b':''}" style="flex:${(s.end-s.start).toFixed(2)} 1 0" title="${esc(s.label)}"><i></i></a>`).join('');
  $('#rstrip').innerHTML=sc.map((s,k)=>`<div class="rtile" data-i="${k}"><img src="${snapOf(s)}" loading="lazy" alt=""><b>${String(k+1).padStart(2,'0')}</b><span>${s.start.toFixed(1)} s · ${esc(s.label)}</span></div>`).join('');
  $$('#rstrip .rtile,#rbar a').forEach(el=>el.onclick=()=>{stopLive();pickScene(+el.dataset.i,true)});pickScene(REEL.i,false)}

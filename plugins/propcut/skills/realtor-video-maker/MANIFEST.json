@@ -1,7 +1,7 @@
 {
  "files": {
   "CHANGELOG.md": "8fb9e6c08b6ee9237da4430c3a751043cbdc4c142654e4355e5643429b719458",
-  "SKILL.md": "cc232862850ca21caff648e6ff9bbecba7520449f57b6a341fd09fc9de01a1f8",
+  "SKILL.md": "ab5c1db3b6a6c48089f524dbb520050d2f5b031f232114dca7ad25c5ca275c95",
   "VERSION": "9330aed58d10936f589760929172cc76c9d8b14ef40ee8f63f05d822ae2e14d7",
   "references/copywriting.md": "e343037ba9c44a159218dbe7c27ccec2c2b6fba098940b834861d5eec6b9d963",
   "references/graphics.md": "e6e3d38337d1e2ad483ae124a0b7eaa4536145e4aa688841dd34d0fcbff254ed",
@@ -24,10 +24,12 @@
   "scripts/compress_video.py": "77ed9f9297f4eb56d29eeb50b02e83f4cd072e9b34e70e4d0deb746a92a46fff",
   "scripts/facemap.py": "6721eeb64be3b8a0e656ab141c90310c205952637c57d1f4ea76968452e03d50",
   "scripts/fetch_broll.py": "7034cde6f488afed784b16f41aad77d52108c1e29f3543da219c32706fa0ed4b",
+  "scripts/film_thumbs.py": "f367e5c883725ff9039e837c240ba7f6029d5e77c0052f77b4b9e3144e990b1b",
   "scripts/icons.py": "e665891ae59cde1b632bd0c3ba8b462f78feb1db9abc7ca981a88caea4dd2adb",
   "scripts/install_deps.py": "3929058ad5ff7e753d65233d7863dd4f92f83ab30a85666c07925a537693a998",
-  "scripts/intake_server.py": "4049ee2379b0c6c154ba80c12a0299e17577c2ef47d8ba304393596ce60f3fb9",
+  "scripts/intake_server.py": "3bf317ce12e64fd2bfb807a4b525149a45f78ab9be0feff1a6118e5011303265",
   "scripts/integrity.py": "a0ace7068db017659a929fc3b2f5b59753c6da5d8904f800a8dd52d78927dcbf",
+  "scripts/library.py": "daa819825f99c4adb526b6498270505fb5178b9cda551a46a15e5f553addc8cb",
   "scripts/make_sound_assets.py": "7205200c4bbffbf5258f251ad1ff1396ef2996f5164d305275db40cabaeaf520",
   "scripts/make_storyboard.py": "898d33c9a4ed9a3b3e425a0673172accd8582dbc476ef0ce1b6d0f66ad58d9ab",
   "scripts/mix_audio.py": "6c25725a1039e22daca625bfba6d14214e1ded1dfab24b602249e2ad1f8c1fa2",
@@ -35,7 +37,7 @@
   "scripts/prep_reel.py": "e9cf4ff21f348336ed6281b451d9e18b88db1d40174fd648bfb940d3b321f097",
   "scripts/preview_summary.py": "1368912f97627de99c982d8ed32b7d99d29207c564640aff25e2a9a83877e642",
   "scripts/progress.py": "381ac9fba557ff8e6b02edb231ddde1d40f61441a4085462b7c8d64323aad4fb",
-  "scripts/reference_status.py": "fd38bfdbfb6da6f8bbb18a4d5bb07891dc23253c4dcf7558438b3611d55bef7d",
+  "scripts/reference_status.py": "cefc10eafe541ed637fa643594d9ea7509bdcedfc27c97dec0c05fd265de94d1",
   "scripts/scene_snaps.py": "8aa70900015d12ba585954467b5b8e2e35f9991bd7ffedf7ccee21f18d247ff8",
   "scripts/searchlight.py": "5ece4f8bd5f5fe6e0814606898a4d2c8b836069d4b8cb8148ea2fea910572aa7",
   "scripts/self_update.py": "e8f1c55cc1166b135717ae1229ac9dc4a8df08c978dea4723da46d31770d8e26",
@@ -53,6 +55,7 @@
   "tests/test_compress_video.py": "7192aede4cd15600fbfc043fb6d1f562bb19a698a2a95841e14f2bcff6caefbc",
   "tests/test_install_deps.py": "69e30b8203bb259fe44c6ff8344064a4ae83be2eddb8a763873e7a1a12f8df13",
   "tests/test_integrity.py": "d1b7626319cd1a11f667d4c4067313d0ddf88b7164c6182f03ed4ec12f211446",
+  "tests/test_library.py": "f6995cd46aa41a27afabb8af264dc8bdbcecd7b2ac338fa7e148dc8207e1b305",
   "tests/test_release_signed.py": "c8bbd8166d91f37a37a3d9eb26725f98c8cdb094fe5a066b7cb2a041af2f25d6",
   "tests/test_self_update.py": "ccb4724b6ada12cc934d824b3d5c8278fe9871852488797e13b50ee2d380f888",
   "tests/test_server_guard.py": "f2f54b258e87bfe26db0c49b77d5944d7e269382ffbd691e884da6c7864fa0b4",
@@ -64,7 +67,7 @@
   "ui/styles.json": "6f9338d95af495176dbca17818a0ae3e96574d8242ccf37b52a957b1a5a29b02",
   "ui/terms.html": "3e356ea1933757a0f3ea20957c2fe5dda0b31fbc6380a2bfca4e0065ffb76425",
   "ui/v2.html": "0165293c60e172fb26c130a9ff75e3cb0123486871ec8d7dd4946ac28ef4ffe6",
-  "ui/v2b.html": "1e3eb86f37fa546200a1d3b25df8b6e8b810ca695f048f9c7a65e4b41026c71b"
+  "ui/v2b.html": "8a309e90e76e731e6eaa7e7ed1efe33ae63d0cf9474a272ee74fab7036b1f0ba"
  },
  "version": "0.8.0"
 }
