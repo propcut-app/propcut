@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+- New: your own library. Every reference link you attach is saved on your computer (`~/.propcut/library.json`, never inside a project or the plugin), together with the style it was matched to, its accent colour and what could not be copied. The studio shows it under the link box as "Your library" with Use and Remove buttons, and Claude reuses a saved match instead of studying the same link twice. Styles you bring yourself can be saved there too.
+- Fixed: the Scenes tab was empty for videos made with the Lemo-Opuscar engine (they have no editable draft). It now shows one frame per scene taken from the finished video.
+
 ## 0.8.0
 - Every video is now made with the Lemo-Opuscar library: the style list is its 99 styles (ids `lemo:<folder>`), and the skill sends video making to the `lemo-opuscar` skill instead of PropCut's own styles. The 40 earlier PropCut styles are gone from the style list. The page hint now says Claude picks one of 99 styles.
 
