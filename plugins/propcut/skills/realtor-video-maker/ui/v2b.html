@@ -38,9 +38,10 @@ textarea:focus,input:focus{background:#fff;border-color:var(--black)}
 .ref input[type=checkbox]{width:20px;height:20px;accent-color:#111410}
 .x{background:none;border:0;font-size:26px;cursor:pointer;color:var(--mute);line-height:1}
 .lib{margin-top:18px}.lib h4{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px 14px;margin-bottom:8px}
-.li b{display:block;font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li small{display:block;font-size:13px;font-weight:600;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.li button{border:0;border-radius:30px;padding:8px 14px;font:800 14px var(--f);cursor:pointer;background:var(--black);color:var(--lime)}.li button.x{background:transparent;color:var(--mute);font-size:20px;padding:4px 10px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin-bottom:8px;overflow:hidden}
+.li>div{min-width:0}
+.li b{display:block;font-size:15px;font-weight:800;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:13px;font-weight:600;line-height:1.4;color:var(--mute);word-break:break-word;margin-top:2px}
+.li button{border:0;border-radius:30px;padding:8px 16px;font:800 14px var(--f);cursor:pointer;background:var(--black);color:var(--lime);flex:none}.li button.x{background:transparent;color:var(--mute);font-size:20px;padding:4px 10px}
 .st{grid-column:1/-1;font-size:14px;font-weight:700;margin:-6px 0 4px 6px;color:var(--mute)}
 .st.cloned{color:var(--ok)}.st.failed{color:var(--bad)}.st.partial{color:#a86a00}
 .btn{border:0;border-radius:40px;padding:15px 28px;font-weight:800;font-size:17px;cursor:pointer;min-height:52px}
@@ -385,7 +386,7 @@ $('#addRef').onclick=()=>{addRef();$('#refs').lastChild.querySelector('input').f
 function libName(x){if(x.title)return x.title;try{const u=new URL(x.url);return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')}catch(e){return x.url||x.id}}
 async function loadLib(){if(!S.server)return;let items=[];try{items=(await (await fetch('/library')).json()).items||[]}catch(e){}
  $('#lib').style.display=items.length?'block':'none';
- $('#libList').innerHTML=items.map(x=>`<div class="li" data-id="${esc(x.id)}"><div><b>${esc(libName(x))}</b><small>${x.kind==='style'?'Style':'Reference'}${x.style?' · '+esc(String(x.style).replace(/^lemo:/,'')):''}${x.accent?' · '+esc(x.accent):''}${x.note?' · '+esc(x.note):''}</small></div>${x.url?'<button class="use" type="button">Use</button>':'<span></span>'}<button class="x" type="button" title="Remove from library">×</button></div>`).join('');
+ $('#libList').innerHTML=items.map(x=>`<div class="li" data-id="${esc(x.id)}"><div><b>${esc(libName(x))}</b><small title="${esc((x.note||''))}">${x.kind==='style'?'Style':'Reference'}${x.style?' · '+esc(String(x.style).replace(/^lemo:/,'')):''}${x.accent?' · '+esc(x.accent):''}${x.note?' · '+esc(x.note):''}</small></div>${x.url?'<button class="use" type="button">Use</button>':'<span></span>'}<button class="x" type="button" title="Remove from library">×</button></div>`).join('');
  [...document.querySelectorAll('#libList .li')].forEach(r=>{const x=items.find(i=>i.id===r.dataset.id);
   const u=r.querySelector('.use');if(u)u.onclick=()=>{if(![...document.querySelectorAll('.ref input[type=url]')].some(i=>i.value.trim()===x.url)){const e=[...document.querySelectorAll('.ref')].find(d=>!d.querySelector('input[type=url]').value.trim());if(e)e.remove();addRef(x.url,true);saveRefs();refresh()}};
   r.querySelector('.x').onclick=async()=>{await fetch('/library',{method:'POST',body:JSON.stringify({action:'remove',id:x.id})});loadLib()}})}
