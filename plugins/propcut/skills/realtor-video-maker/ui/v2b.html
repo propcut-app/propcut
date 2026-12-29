@@ -188,6 +188,7 @@ video.fin{width:320px;max-width:100%;border-radius:20px;background:#000}
 @keyframes pmspin{to{transform:rotate(360deg)}}
 .pm-pct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 26px var(--f);color:var(--ink)}
 .pgt.pmin{animation:pmin .45s ease-out}
+.pga{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pga[hidden]{display:none}.pga small{color:var(--mute);font-size:13px;font-weight:600;max-width:340px}.pga .btn{margin:0}
 @keyframes pmin{from{opacity:0;transform:translateY(8px)}}
 .pgl i.d{transition:background .4s}
 .pgl i{height:5px}
@@ -629,7 +630,7 @@ function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(
 const PGS={received:0,reading:1,planning:2,review:3,building:4,draft:5,rendering:6,ready:6};
 function pgBuild(box){const bars=(n,pz)=>Array.from({length:n},(_,k)=>`<b${pz.includes(k)?' class="p"':''} style="animation-delay:${pz.includes(k)?0:((k*.09)%1.1).toFixed(2)}s"></b>`).join('');
  const cd=(l,d,w1,w2)=>`<div class="pm-cd" style="left:${l}%;animation-delay:${d}s"><i></i><u style="width:${w1}%"></u><u style="width:${w2}%"></u></div>`;
- box.innerHTML=`<div class="pgtop"><span id="pgS"></span><b id="pgE"></b></div><div class="pgt" id="pgT"></div><div class="pgn" id="pgN"></div><div class="pgl" id="pgL">${STEPS.map(()=>'<i></i>').join('')}</div>
+ box.innerHTML=`<div class="pgtop"><span id="pgS"></span><b id="pgE"></b></div><div class="pgt" id="pgT"></div><div class="pgn" id="pgN"></div><div class="pga" id="pgA" hidden><button class="btn k" id="pgNew" type="button">Start a new project</button><small id="pgAm">This project is saved in a folder. The next one starts empty.</small></div><div class="pgl" id="pgL">${STEPS.map(()=>'<i></i>').join('')}</div>
  <div class="pgstage" aria-hidden="true">
   <div class="pm"><span class="pm-l" style="left:6%;top:30px;width:88%"></span><span class="pm-l" style="left:6%;top:56px;width:64%"></span><span class="pm-l" style="left:6%;top:82px;width:76%"></span><span class="pm-l" style="left:6%;top:108px;width:50%"></span><div class="pm-hl"></div><span class="pm-chip" style="left:6%">Prompt</span><span class="pm-chip" style="left:28%;animation-delay:.3s">Link</span><span class="pm-chip" style="left:44%;animation-delay:.6s">Style</span></div>
   <div class="pm"><div class="pm-strip">${'<div class="pm-fr"></div>'.repeat(9)}</div><div class="pm-scan"></div><div class="pm-wv">${bars(46,[])}</div></div>
@@ -648,6 +649,12 @@ async function drawPg(p,i){const box=$('#pg');if(i<0&&p.step==='rendering')i=5;i
  const e=$('#pgE'),run=['received','reading','planning','building','rendering'].includes(p.step);e.dataset.on=run?'1':'';e.textContent=run?mmss((Date.now()-PG_T0)/1000):'';
  const t=$('#pgT'),nt=PGT[p.step]||STEPS[i][1];if(t.textContent!==nt){t.textContent=nt;t.classList.remove('pmin');void t.offsetWidth;t.classList.add('pmin')}
  $('#pgN').textContent=p.note||'';
+ $('#pgA').hidden=!fin;const nb=$('#pgNew');if(fin&&!nb.onclick)nb.onclick=async()=>{const m=$('#pgAm');
+  if(!nb.dataset.c){nb.dataset.c='1';nb.textContent='Click again to save it and start empty';setTimeout(()=>{nb.dataset.c='';nb.textContent='Start a new project'},6000);return}
+  nb.disabled=true;nb.textContent='Saving…';
+  try{const r=await fetch('/project/new',{method:'POST'});if(r.status===404)throw new Error('Close PropCut and open it again once, then press this button again.');const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not save');
+   try{localStorage.removeItem('propcut_v2');sessionStorage.clear();sessionStorage.setItem('pc_saved',d.archived||'')}catch(e){}location.href='/studio'}
+  catch(e){nb.disabled=false;nb.dataset.c='';nb.textContent='Start a new project';m.textContent=e.message}};
  [...$('#pgL').children].forEach((el,k)=>{el.className=fin||k<i?'d':k===i?'a':'';if(k===i&&!fin)el.style.setProperty('--w',Math.round((frac||.45)*100)+'%')});
  const sc=PGS[p.step]!==undefined?PGS[p.step]:Math.min(i,6);[...box.querySelectorAll('.pm')].forEach((el,k)=>el.classList.toggle('on',k===sc));
  const rg=$('#pgR'),a=rg.querySelector('.a');rg.classList.toggle('spin',!fin&&!frac);if(fin||frac){a.style.strokeDashoffset=352*(1-(fin?1:frac))}else a.style.strokeDashoffset='';
@@ -700,6 +707,8 @@ async function tick(){try{
  bar.querySelector('.ccx').onclick=()=>{sessionStorage.setItem('ccoff','1');bar.hidden=true}}
  bar.hidden=false}catch(x){}}
 tick();setInterval(tick,4000)})();
+/* back from "Start a new project": say where the last one was saved */
+try{const sv=sessionStorage.getItem('pc_saved');if(sv!==null){sessionStorage.removeItem('pc_saved');const h=document.getElementById('hint');if(h)h.textContent=sv?'Your last project is saved in '+sv:'Ready for a new project.'}}catch(e){}
 /* A zip install updates itself in the background (self_update.py). Say so once it has, so nobody wonders why things look different. */
 (function(){const bar=document.getElementById('updbar');if(!bar)return;let n=0;
 async function look(){try{const u=await (await fetch('/update')).json();

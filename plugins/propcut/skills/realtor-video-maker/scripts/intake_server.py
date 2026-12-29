@@ -494,6 +494,25 @@ def make_handler(project):
                 (project / "storyboard.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
                 ACT.log(project, "You approved the plan" if data.get("state") == "approved" else "You sent your changes to the plan" if data.get("state") == "revised" else "Plan saved", "")
                 return self.send(200, {"saved": "storyboard.json", "state": data.get("state")})
+            if self.path == "/project/new":      # finish this project: everything in the project folder moves to <parent>/Finished/<date>-<title>, so the next project starts from nothing
+                import shutil, time as _t
+                def _j(n):
+                    try: return json.loads((project / n).read_text(encoding="utf-8-sig"))
+                    except Exception: return None
+                rs, cs, br = _j("result.json") or {}, _j("compress.json") or {}, _j("brief.json") or {}
+                if cs.get("state") == "running": return self.send(409, {"error": "your video is still being made lighter, try again in a moment"})
+                if br and rs.get("state") != "ready": return self.send(409, {"error": "this project is not finished yet"})
+                items = list(project.iterdir())
+                if not items: return self.send(200, {"archived": None})
+                words = re.sub(r"[^a-z0-9]+", "-", str(br.get("prompt") or (br.get("video") or {}).get("name") or "project").lower()).strip("-")[:40].strip("-") or "project"
+                dest = base = project.parent / "Finished" / (_t.strftime("%Y-%m-%d_%H%M") + "-" + words); n = 2
+                while dest.exists(): dest = base.with_name(base.name + f"-{n}"); n += 1
+                dest.mkdir(parents=True); failed = []
+                for p_ in items:
+                    try: shutil.move(str(p_), str(dest / p_.name))
+                    except Exception: failed.append(p_.name)
+                if failed: return self.send(500, {"error": "could not move " + ", ".join(failed[:4]) + ". Close any program using them and try again.", "archived": str(dest)})
+                return self.send(200, {"archived": str(dest)})
             if self.path != "/brief": return self.send(404, {"error": "not found"})
             try:      # do not hand Claude a video that is still being replaced by its lighter version
                 if json.loads((project / "compress.json").read_text(encoding="utf-8")).get("state") == "running":
