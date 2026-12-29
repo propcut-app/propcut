@@ -1,7 +1,7 @@
 {
  "files": {
   "CHANGELOG.md": "8fb9e6c08b6ee9237da4430c3a751043cbdc4c142654e4355e5643429b719458",
-  "SKILL.md": "6fd1c77cc2444ad0cf283e7c7271f99d2e9b0ad963a9454259a2e9b4ef68de6d",
+  "SKILL.md": "5c60ed07787dcd69efef3e4303a889cd2d8dcdc3fe24c0fd785bcf57e15a779b",
   "VERSION": "dc24feb5bd35084d8ae32a4eafbec12352707d4662401fcbcc9bbd696cde77a9",
   "references/copywriting.md": "c81d2222dda2e847ec9e91064b35f2b7893d1b37d833deb6a2da56ae883e8ed9",
   "references/graphics.md": "e6e3d38337d1e2ad483ae124a0b7eaa4536145e4aa688841dd34d0fcbff254ed",
@@ -14,7 +14,7 @@
   "scripts/activity.py": "d01dbeea0be663f4d360545d858739b99c9b44e52356ea1ba72e639cd3048d2f",
   "scripts/analyze_speech.py": "c15c0aa66d30083d6be024eeeebd982e42a36b9a19954bb3dbca64b3d8c2ebb7",
   "scripts/ask_user.py": "faf7fc3b13d92ba3f543664034dd3c063170616efaff9565dfacb4bc61633edb",
-  "scripts/autorun.py": "cf72ae6ae78a4f3c0d154fde0abfebefe89604f0f885b1d6dcb2c1ded1fef26f",
+  "scripts/autorun.py": "74637f151922bc71f1b637fe2ee6a7266923222dc70f740bbfba745fe8cc366a",
   "scripts/bp_background.py": "1d7e64c65bc4ddc747662bc724d57f05586de5e18018949134c43e4d60828361",
   "scripts/build_cards.py": "90086080e950067746e292a9adf6b16071d52af63dcec247063fb30037ae93b9",
   "scripts/build_full.py": "f9f5464c16acee2d3369746a3224197cfedfea530dbddc8e0d1053266b57726a",
@@ -45,6 +45,7 @@
   "scripts/self_update.py": "e8f1c55cc1166b135717ae1229ac9dc4a8df08c978dea4723da46d31770d8e26",
   "scripts/sig25519.py": "f2451f625686e9cc6df6bc4778f61d0ee6e53d11c1f041617bb0dd3ecfab2145",
   "scripts/sound.default.json": "81bd3f212fc51690c45493924b38bb2e2e5523a3e2de9571db308d4f25b774ce",
+  "scripts/study_reference.py": "51d1016ca45056842396b753393f8afe55a89d97dbaa71659f15af85f3fa7998",
   "scripts/style_art.py": "b8d49b17d2baa7f0a02f0826671875b35cd74f14998b3d735842345ebdc34794",
   "scripts/style_pack.py": "e434bcff0e348a2722796ca7664c73976edf065f28a3fabe897f6c6b1c959e64",
   "scripts/suggest_broll.py": "14f4e4fb17d448ab93d1b5451e904fe6006170da01672a06d14c6d57119755c6",
@@ -63,6 +64,7 @@
   "tests/test_self_update.py": "ccb4724b6ada12cc934d824b3d5c8278fe9871852488797e13b50ee2d380f888",
   "tests/test_server_guard.py": "f2f54b258e87bfe26db0c49b77d5944d7e269382ffbd691e884da6c7864fa0b4",
   "tests/test_sig25519.py": "e93f3655e6331884f30d640f0ad9e422df1f5e2977499cca5dca9cac2f0030e0",
+  "tests/test_study_reference.py": "3b423af916c95690831fab4ea8d831edebab24152b2722544d9071bd5609d09d",
   "ui/home.html": "043d8059ffaf614c623bc6964c18e58e32e917c61f5e48a5af592893c6ab044c",
   "ui/index.html": "44787f6fed01a67423045422afa35d148cf54b33323ab56e31bc1e9d499abc4c",
   "ui/propcut_icon.png": "71e25499806f251b94cf72b8ff465d67a79a657026ae12f7f8e2945315e5fcc1",
