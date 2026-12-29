@@ -28,6 +28,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 import threading
 import activity as ACT
 import library as LIB
+import autorun as AUTO
 REBUILD_LOCK = threading.Lock()
 REBUILD_STATE = {"busy": False}
 UI = HERE.parent / "ui" / "index.html"
@@ -301,6 +302,8 @@ def make_handler(project):
                 m = re.search(r"since=(\d+)", self.path); items, total = ACT.read(project, int(m.group(1)) if m else 0)
                 return self.send(200, {"items": items, "next": total})
             if self.path == "/update": return self.send(200, UPDATE_STATE)
+            if self.path == "/autorun":      # automatic mode: does the studio start Claude Code by itself when Create is pressed
+                return self.send(200, {**AUTO.get(), "claude": bool(AUTO.find_claude()), **AUTO.STATE})
             if self.path == "/ask":          # a question Claude wants the realtor to answer in a popup (ask_user.py writes ask.json)
                 f = project / "ask.json"
                 try: return self.send(200, json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})
@@ -451,6 +454,11 @@ def make_handler(project):
                 REBUILD_STATE["busy"] = True
                 threading.Thread(target=remix, daemon=True).start()
                 return self.send(200, {"ok": True})
+            if self.path == "/autorun":      # {"enable": true, "ack": true}: only the realtor's own tick turns it on
+                try: data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                except Exception: return self.send(400, {"error": "invalid json"})
+                try: return self.send(200, AUTO.set_enabled(bool(data.get("enable")), data.get("ack") is True))
+                except ValueError as ex: return self.send(400, {"error": str(ex)})
             if self.path == "/answer":       # the realtor's choice in the popup: {"id": <ask id>, "choice": "yes"|"no"}. Only the open question can be answered.
                 try: data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
                 except Exception: return self.send(400, {"error": "invalid json"})
@@ -611,5 +619,6 @@ if __name__ == "__main__":
             UPDATE_STATE.update(SU.check_and_update())
         except Exception as e: UPDATE_STATE["error"] = str(e)[:200]
     threading.Thread(target=_self_update, daemon=True).start()
+    AUTO.start(lambda: proj)      # automatic mode (off until the realtor ticks the box in the popup)
     try: srv.serve_forever()
     except KeyboardInterrupt: pass

@@ -768,7 +768,7 @@ async function tick(){try{const r=await (await fetch('/activity?since='+next)).j
  first=false;next=r.next;box.classList.toggle('idle',Date.now()/1000-last>90)}catch(x){}}
 tick();setInterval(tick,2000)})();
 </script>
-<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="poptitle" hidden><div class="box"><h3 id="poptitle"></h3><p id="poptext"></p><div class="row"><button class="no" id="popno" type="button"></button><button class="yes" id="popyes" type="button"></button></div></div></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="poptitle" hidden><div class="box"><h3 id="poptitle"></h3><p id="poptext"></p><label class="ck" id="popck" hidden style="display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:14px;font-weight:600"><input type="checkbox" id="popchk" style="margin-top:3px"><span id="popcks"></span></label><p id="poperr" style="color:#c0392b;font-size:14px;margin:0 0 10px" hidden></p><div class="row"><button class="no" id="popno" type="button"></button><button class="yes" id="popyes" type="button"></button></div></div></div>
 <script>
 /* Questions for the realtor appear here as a popup: Claude's own questions (ask_user.py writes ask.json) and the one-time install of missing Python packages. */
 (function(){const pop=document.getElementById('pop');if(!pop)return;
@@ -782,6 +782,13 @@ async function tick(){try{
  const a=await (await fetch('/ask')).json();
  if(a&&a.id&&!dismissed['ask'+a.id]){if(cur!=='ask'+a.id)show('ask'+a.id,a.title,a.text,a.yes||'Yes',a.no||'Not now',
    async()=>{await post('/answer',{id:a.id,choice:'yes'});hide()},async()=>{await post('/answer',{id:a.id,choice:'no'})});return}
+ const au=await (await fetch('/autorun')).json();
+ if(au&&!au.decided&&!dismissed.auto&&!cur){const ck=document.getElementById('popck'),ch=document.getElementById('popchk'),er=document.getElementById('poperr');
+  show('auto','Let PropCut start Claude Code for you?','When you press Create video, PropCut starts your Claude Code in the background and it makes the video. You do not have to open anything.','Turn on','Not now',
+   async()=>{if(!ch.checked){er.textContent='Tick the box first.';er.hidden=false;Y.disabled=false;return}
+    const r=await post('/autorun',{enable:true,ack:true});if(r.error){er.textContent=r.error;er.hidden=false;Y.disabled=false;return}hide()},async()=>{await post('/autorun',{enable:false})});
+  document.getElementById('popcks').textContent="I checked Anthropic's terms and I am allowed to use my Claude Code this way.";ck.hidden=false;ch.checked=false;er.hidden=true;return}
+ {const ck=document.getElementById('popck');if(ck&&cur!=='auto')ck.hidden=true}
  const d=await (await fetch('/deps')).json();
  if(d.state==='running'){if(cur!=='deps'){show('deps','Installing...',d.note,'Please wait','',()=>{},()=>{})}Y.disabled=true;X.textContent=d.note;return}
  if(cur==='deps'&&d.state!=='running'){if(d.state==='done'){X.textContent=d.note;T.textContent='All set';Y.disabled=false;Y.textContent='Close';Y.onclick=hide}else{X.textContent=d.note;T.textContent='Install did not finish';Y.disabled=false;Y.textContent='Close';Y.onclick=hide}return}

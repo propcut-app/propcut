@@ -41,10 +41,11 @@ else:
 
 import atexit
 beat = P / ".watching"      # tells the interface that Claude is listening (touched every 2 s, removed when this exits)
-atexit.register(lambda: beat.unlink(missing_ok=True))
+waiter = P / (".waiter-" + a.what)      # lets the studio's automatic mode see that a Claude Code session of the realtor's own is already waiting for this
+atexit.register(lambda: (beat.unlink(missing_ok=True), waiter.unlink(missing_ok=True)))
 end = time.time() + a.timeout
 while time.time() < end:
-    try: beat.write_text(str(time.time()))
+    try: beat.write_text(str(time.time())); waiter.write_text(str(time.time()))
     except OSError: pass
     if check():
         s = (read("storyboard.json") or {}).get("state") if a.what == "storyboard" else ""
