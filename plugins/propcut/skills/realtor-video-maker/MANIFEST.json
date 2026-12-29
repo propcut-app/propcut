@@ -14,7 +14,7 @@
   "scripts/activity.py": "d01dbeea0be663f4d360545d858739b99c9b44e52356ea1ba72e639cd3048d2f",
   "scripts/analyze_speech.py": "c15c0aa66d30083d6be024eeeebd982e42a36b9a19954bb3dbca64b3d8c2ebb7",
   "scripts/ask_user.py": "faf7fc3b13d92ba3f543664034dd3c063170616efaff9565dfacb4bc61633edb",
-  "scripts/autorun.py": "ded8d570500b48c68ea66cb8f5e8314df7f1ff08039fd642a9fc2b54816168f2",
+  "scripts/autorun.py": "89906e5de347e25da41923016d0c3a5a64932580a9924bfe6c88325dc4decab9",
   "scripts/bp_background.py": "1d7e64c65bc4ddc747662bc724d57f05586de5e18018949134c43e4d60828361",
   "scripts/build_cards.py": "90086080e950067746e292a9adf6b16071d52af63dcec247063fb30037ae93b9",
   "scripts/build_full.py": "f9f5464c16acee2d3369746a3224197cfedfea530dbddc8e0d1053266b57726a",
@@ -70,7 +70,7 @@
   "ui/styles.json": "858ddbedeb3793bd5ee83a5d33bea392b2711f679fab33c37fc8ea491c4a6afc",
   "ui/terms.html": "767515603d28033325839b78369099b260f27a0e7be81088302037555689e16d",
   "ui/v2.html": "8391615e63cd54969fde003aa0d7efb6c126d17506fce544603d83080ab59b10",
-  "ui/v2b.html": "eb90f2698e2fc7b4f28539f9341bb3ade156d6ec32add0e57700fde13ef7f5ca"
+  "ui/v2b.html": "f988fd741971832079dd36c525d8a70962e5d08b834d4b86b6d5a9a5014f11fc"
  },
  "version": "0.10.0"
 }

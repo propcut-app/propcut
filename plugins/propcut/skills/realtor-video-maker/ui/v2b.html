@@ -214,7 +214,15 @@ body.hasreel .pgl{order:3;flex:1;margin:0}
 body.hasreel .pga{order:5;margin:0;flex:none}
 body.hasreel .pga small{display:none}
 body.hasreel .pga .btn{padding:8px 16px;min-height:0;font-size:14px}
-body.hasreel .pgstage,body.hasreel .act{display:none}
+body.hasreel[data-m=scenes] .stwork{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:26px;align-items:stretch;justify-items:stretch}
+body.hasreel .stwork>#pg{grid-column:1/-1;grid-row:1}
+body.hasreel .stwork>#plan{grid-column:1/-1;grid-row:2}
+body.hasreel .stwork>#plan:not([data-open="1"]){display:none}
+body.hasreel .stwork>#reel{grid-column:1;grid-row:2;width:auto}
+body.hasreel .stwork>#side{grid-column:2;grid-row:2;align-self:center;max-width:460px;min-width:0;width:100%}
+body.hasreel #side .pgstage{margin:0;height:190px}
+body.hasreel #side .act{margin:14px 0 0;max-height:34vh;overflow:auto}
+body.hasreel #plan[data-open="1"]~#side{display:none}
 body.hasreel .phwrap{flex:1;min-height:0;gap:6px;justify-content:center}
 body.hasreel .phwrap .rmeta{gap:6px}
 body.hasreel .stage .rphone{height:calc(100vh - 350px);min-height:250px;width:auto;aspect-ratio:9/16}
@@ -431,7 +439,7 @@ html[data-theme=dark] .ccpill .ccchip{color:#eef1e6}
   </div>
   <div class="stwork">
    <div class="pg" id="pg"></div>
-   <div class="act" id="act" hidden><div class="acth"><i></i><span>What is happening now</span></div><ol id="actl"></ol></div>
+   <div id="side"><div class="act" id="act" hidden><div class="acth"><i></i><span>What is happening now</span></div><ol id="actl"></ol></div></div>
    <div id="plan"></div>
    <div class="phwrap" id="reel" hidden>
     <div class="rmeta" id="rmeta"></div>
@@ -531,6 +539,7 @@ async function loadCuts(){try{const [e,b]=await Promise.all([fetch('/edl').then(
    await fetch('/edl',{method:'POST',body:JSON.stringify({cuts})});await fetch('/feedback',{method:'POST',body:JSON.stringify({action:'changes',note:'Cut list changed in the review panel: re-run analyze_speech.py --apply and rebuild'})});$('#cutMsg').className='msg ok';$('#cutMsg').textContent='Sent. Claude re-cuts the video and the draft updates here.'}}catch(e){}}
 async function work(){loadCuts();loadReel();try{const p=await (await fetch('/progress')).json();const i=STEPS.findIndex(s=>s[0]===p.step);
   drawPg(p,i);
+  if(p.step==='review'&&planApproved){try{const sb=await (await fetch('/storyboard')).json();if(sb.state==='draft')planApproved=false}catch(e){}}      // a new plan came in (the brief was re-planned): it needs approving again
   if(p.step==='review'&&!planApproved)await showPlan();else if(p.step!=='review'){$('#plan').dataset.open='';$('#plan').innerHTML=planApproved?$('#plan').innerHTML:''}
   const r=await (await fetch('/result')).json();if(r.file)REEL.file=r.file;
   if(r.state==='draft'||r.state==='drafted'){$('#render').hidden=false;if(!$('#draft').firstChild){$('#draft').innerHTML=`<div class="sub">Your draft. Press play to watch it. To change anything, describe it under a scene or in the box below. You can attach media and links.</div><div class="pf"><iframe id="pif" src="/build/index.html?editor=1"></iframe></div><div class="pc"><button id="pp" type="button">▶</button><input type="range" id="ps" min="0" max="1000" value="0"><span id="pt">0.0 s</span></div>`;initPlayer()}const b=$('#render');if(b&&!b.dataset.on){b.dataset.on=1;b.onclick=async()=>{b.disabled=true;await fetch('/feedback',{method:'POST',body:JSON.stringify({action:'render',note:''})});$('#rmsg2').textContent='Rendering. This page updates when it is ready.'}}}
@@ -579,8 +588,9 @@ function sceneChips(s){const out=[];(s.overlays||[]).forEach(o=>{if(o.type=='cop
  const m=s.media&&s.media.spec;if(m){[m.lead,m.name,m.big,m.tail].forEach((t,j)=>t&&out.push([t,j==1]));(m.cards||[]).forEach(c=>c.sm&&out.push([c.sm,false]));if(m.from){out.push([m.from.big,true]);out.push([m.to.big,true])}}
  (s.onscreen||[]).forEach(o=>o.text&&out.push([o.text,o.role=='keyword'||o.role=='hook']));return out.slice(0,9)}
 function reelScenes(){const d=REEL.doc;return d&&d.scenes?d.scenes.filter(s=>!s.removed&&snapOf(s)):[]}
-function drawReel(){const box=$('#reel'),sc=reelScenes();if(!sc.length){box.hidden=true;document.body.classList.remove('hasreel');return}
- box.hidden=false;document.body.classList.add('hasreel');$('#tabScenes').disabled=false;if(!window.__autoScenes){window.__autoScenes=1;setM('scenes')}REEL.i=Math.max(0,Math.min(REEL.i,sc.length-1));const total=sc[sc.length-1].end-sc[0].start;
+function placeStage(){const st=document.querySelector('.pgstage'),side=$('#side'),pg=$('#pg');if(!st||!side||!pg)return;if(document.body.classList.contains('hasreel')){if(st.parentNode!==side)side.prepend(st)}else if(st.parentNode!==pg){const n=$('#pgN');pg.insertBefore(st,n||null)}}
+function drawReel(){const box=$('#reel'),sc=reelScenes();if(!sc.length){box.hidden=true;document.body.classList.remove('hasreel');placeStage();return}
+ box.hidden=false;document.body.classList.add('hasreel');placeStage();$('#tabScenes').disabled=false;if(!window.__autoScenes){window.__autoScenes=1;setM('scenes')}REEL.i=Math.max(0,Math.min(REEL.i,sc.length-1));const total=sc[sc.length-1].end-sc[0].start;
  $('#rmeta').innerHTML=`<span class="rpill ac">${sc.length} scenes</span><span class="rpill">${total.toFixed(0)} s</span><span class="rpill">${REEL.snaps&&REEL.snaps.film?'frames from your finished video':'real frames from your draft'}</span>`;
  $('#rbar').innerHTML=sc.map((s,k)=>`<a data-i="${k}" class="${/card|cta/.test(s.kind)?'c':/broll/.test(s.kind)?'b':''}" style="flex:${(s.end-s.start).toFixed(2)} 1 0" title="${esc(s.label)}"><i></i></a>`).join('');
  $('#rstrip').innerHTML=sc.map((s,k)=>`<div class="rtile" data-i="${k}"><img src="${snapOf(s)}" loading="lazy" alt=""><b>${String(k+1).padStart(2,'0')}</b><span>${s.start.toFixed(1)} s · ${esc(s.label)}</span></div>`).join('');
@@ -680,7 +690,7 @@ function pgBuild(box){const bars=(n,pz)=>Array.from({length:n},(_,k)=>`<b${pz.in
  </div>`}
 async function drawPg(p,i){const box=$('#pg');if(i<0&&p.step==='rendering')i=5;if(!box||i<0)return;
  if(!PG_T0){try{const st=await (await fetch('/state')).json();PG_T0=st.brief&&st.brief.created?Date.parse(st.brief.created):Date.now()}catch(e){PG_T0=Date.now()}}
- if(!box.dataset.b){pgBuild(box);box.dataset.b='1'}
+ if(!box.dataset.b){pgBuild(box);box.dataset.b='1';if(typeof placeStage==='function')placeStage()}
  const n=STEPS.length,fin=p.step==='ready',frac=Math.max(0,Math.min(1,(p.pct||0)/100));
  box.classList.toggle('done',fin);box.className='pg'+(fin?' done':'');
  $('#pgS').textContent=fin?'Done':'Step '+(i+1)+' of '+n;
@@ -694,7 +704,7 @@ async function drawPg(p,i){const box=$('#pg');if(i<0&&p.step==='rendering')i=5;i
    try{localStorage.removeItem('propcut_v2');sessionStorage.clear();sessionStorage.setItem('pc_saved',d.archived||'')}catch(e){}location.href='/studio?new='+Date.now()}
   catch(e){nb.disabled=false;nb.dataset.c='';nb.textContent='Start a new project';m.textContent=e.message}};
  [...$('#pgL').children].forEach((el,k)=>{el.className=fin||k<i?'d':k===i?'a':'';if(k===i&&!fin)el.style.setProperty('--w',Math.round((frac||.45)*100)+'%')});
- const sc=PGS[p.step]!==undefined?PGS[p.step]:Math.min(i,6);[...box.querySelectorAll('.pm')].forEach((el,k)=>el.classList.toggle('on',k===sc));
+ const sc=PGS[p.step]!==undefined?PGS[p.step]:Math.min(i,6);[...document.querySelectorAll('.pgstage .pm')].forEach((el,k)=>el.classList.toggle('on',k===sc));
  const rg=$('#pgR'),a=rg.querySelector('.a');rg.classList.toggle('spin',!fin&&!frac);if(fin||frac){a.style.strokeDashoffset=352*(1-(fin?1:frac))}else a.style.strokeDashoffset='';
  $('#pgP').textContent=fin?'✓':frac?Math.round(frac*100)+'%':'';
  if(!fin&&!window.__pgTick)window.__pgTick=setInterval(()=>{const e=document.getElementById('pgE');if(e&&e.dataset.on&&!document.getElementById('pg').classList.contains('done'))e.textContent=mmss((Date.now()-PG_T0)/1000)},1000)}

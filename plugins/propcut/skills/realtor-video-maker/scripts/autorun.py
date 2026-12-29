@@ -58,6 +58,15 @@ def waiter_alive(project, what):
     except OSError: return False
 
 
+def brief_hash(project):
+    """what the realtor asked for, without the time stamps: two identical briefs give the same value"""
+    import hashlib
+    b = _read(project, "brief.json")
+    if not isinstance(b, dict): return ""
+    b = {k: v for k, v in b.items() if k not in ("submitted_at", "created", "stage")}
+    return hashlib.sha1(json.dumps(b, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def next_phase(project, st):
     """-> (phase, stamp) or None"""
     b = _read(project, "brief.json") or {}
@@ -140,6 +149,10 @@ def loop(project_getter):
             nxt = next_phase(project, st)
             if not nxt: continue
             phase, stamp = nxt
+            if phase == "plan":      # the same brief sent twice (Create pressed again) is not planned again: that would throw away a plan the realtor already approved
+                h = brief_hash(project)
+                if h and h == st.get("bh"): st["brief"] = stamp; f.write_text(json.dumps(st)); continue
+                st["bh"] = h
             st[{"plan": "brief", "revise": "sb", "build": "sb", "feedback": "fb"}[phase]] = stamp; f.write_text(json.dumps(st))
             STATE.update(running=True, phase=phase, note="working")
             _log(project, {"plan": "Claude Code started on your brief", "revise": "Claude Code is applying your changes", "build": "Claude Code started building your video", "feedback": "Claude Code is applying your notes"}[phase], "received")
