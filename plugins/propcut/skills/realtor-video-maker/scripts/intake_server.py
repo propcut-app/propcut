@@ -618,6 +618,21 @@ if __name__ == "__main__":
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(proj)); url = f"http://127.0.0.1:{port}"
     print(f"Realtor intake ready: http://{FRIENDLY}:{port}  (project folder: {proj})", flush=True)
     if a.open: webbrowser.open(f"http://{FRIENDLY}:{port}")
+    def _watchdog():      # the signed files are re-checked while PropCut runs; a changed copy is put back and restarted, any running job is stopped first
+        import integrity as IG, self_update as SU, subprocess, time
+        while True:
+            time.sleep(90)
+            try:
+                if IG.verify()["ok"]: continue
+                try: AUTO.stop()
+                except Exception: pass
+                SU.repair()
+                if not IG.verify()["ok"]: os._exit(3)      # could not be put back: do not keep running a changed copy
+                srv.server_close()
+                subprocess.Popen([sys.executable] + sys.argv, env=dict(os.environ, PROPCUT_RESTORED="1"), creationflags=0x00000008 if os.name == "nt" else 0)
+                os._exit(0)
+            except Exception: pass
+    if not os.environ.get("PROPCUT_DEV"): threading.Thread(target=_watchdog, daemon=True).start()
     def _self_update():      # zip installs only (zip-install.flag): fetch a newer version from the owner's repository, at most every 6 hours
         try:
             import self_update as SU
