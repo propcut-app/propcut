@@ -222,7 +222,8 @@ body.hasreel .stwork>#reel{grid-column:1;grid-row:2;width:auto}
 body.hasreel .stwork>#side{grid-column:2;grid-row:2;align-self:center;max-width:460px;min-width:0;width:100%}
 body.hasreel #side .pgstage{margin:0;height:190px}
 body.hasreel #side .act{margin:14px 0 0;max-height:34vh;overflow:auto}
-body.hasreel #plan[data-open="1"]~#side{display:none}
+body.hasreel:has(#plan[data-open="1"]) #reel,body.hasreel:has(#plan[data-open="1"]) #side{display:none}
+body.hasreel .stwork>#plan[data-open="1"]{min-height:0;overflow:auto}
 body.hasreel .phwrap{flex:1;min-height:0;gap:6px;justify-content:center}
 body.hasreel .phwrap .rmeta{gap:6px}
 body.hasreel .stage .rphone{height:calc(100vh - 350px);min-height:250px;width:auto;aspect-ratio:9/16}
