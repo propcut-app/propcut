@@ -65,14 +65,18 @@ def record_film(project):
     """called when a film is delivered: the look that was made from each reference link becomes a style in the library, with no button to press"""
     try: refs = json.loads((pathlib.Path(project) / "references.json").read_text(encoding="utf-8")).get("links", [])
     except Exception: return 0
+    try: brief = json.loads((pathlib.Path(project) / "brief.json").read_text(encoding="utf-8-sig"))
+    except Exception: brief = {}
+    prompt = str(brief.get("prompt") or "").strip()
     n = 0
-    for r in refs:
+    for r in refs:      # every link that went into a delivered video is kept, with the prompt that was used, so the next video is one click
+        try: upsert("reference", r.get("url", ""), title=str(r.get("title") or ""), style=str(r.get("style") or ""), accent=str(r.get("accent") or ""), note=str(r.get("note") or ""), status=r.get("status") if r.get("status") in ("cloned", "partial") else "saved", used=True, prompt=prompt)
+        except ValueError: continue
+        n += 1
         if r.get("status") not in ("cloned", "partial") or not r.get("style"): continue
         ref = find(r.get("url", "")) or {}
         host = urllib.parse.urlsplit(r["url"]).netloc.replace("www.", "")
         upsert("style", title="Look of " + (ref.get("title") or host), style=r["style"], accent=ref.get("accent", ""), note=r.get("note") or ref.get("note", ""), status="cloned", used=True)
-        if ref: upsert("reference", r["url"], used=True)
-        n += 1
     return n
 
 
@@ -81,7 +85,7 @@ def items():
     return sorted(_load()["items"], key=lambda x: x.get("updated", 0), reverse=True)
 
 
-def upsert(kind="reference", url="", title="", style="", accent="", note="", status="saved", used=False):
+def upsert(kind="reference", url="", title="", style="", accent="", note="", status="saved", used=False, prompt=""):
     """add a new entry, or update the one with the same link (or the same style name). Empty fields never erase what is saved."""
     kind = "style" if kind == "style" else "reference"
     key = norm_url(url) if kind == "reference" else re.sub(r"\s+", " ", title.strip().lower())
@@ -94,6 +98,7 @@ def upsert(kind="reference", url="", title="", style="", accent="", note="", sta
     if kind == "reference": e["url"] = url.strip()[:500]
     for k, v in (("title", title), ("style", style), ("accent", accent), ("note", note)):
         if v: e[k] = str(v).strip()[:400]
+    if prompt: e["prompt"] = str(prompt).strip()[:2000]      # the prompt that made a finished video with this link, so it can be used again with one click
     if status and (status != "saved" or e.get("status") in (None, "saved")): e["status"] = status
     if used: e["uses"] = e.get("uses", 0) + 1
     e["updated"] = now

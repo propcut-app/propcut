@@ -402,7 +402,7 @@ html[data-theme=dark] .ccpill .ccchip{color:#eef1e6}
   <div class="sub">Paste links to videos whose editing you want copied: typography, animation, layout, colors, sound, pacing. Instagram, TikTok, YouTube, Pinterest or any page with the video.</div>
   <div id="refs"></div>
   <button class="btn w" id="addRef" type="button">+ Add a link</button>
-  <div class="lib" id="lib" style="display:none"><h4>Your library</h4><div id="libList"></div><div class="sub" style="margin-top:6px">Every link you add is saved here, with the style it was matched to, so you can use it again without Claude studying it twice.</div></div>
+  <div class="lib" id="lib" style="display:none"><h4>Your library: finished videos</h4><div id="libList"></div><div class="sub" style="margin-top:6px">Every reference link from a video that was delivered is saved here with its prompt and style. Press Use to bring both back, so you do not type them again and the new video stays consistent.</div></div>
   <div class="msg" id="rmsg"></div>
  </section>
    <section class="blk" data-s="4">
@@ -475,9 +475,9 @@ $('#addRef').onclick=()=>{addRef();$('#refs').lastChild.querySelector('input').f
 function libName(x){if(x.title)return x.title;try{const u=new URL(x.url);return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'')}catch(e){return x.url||x.id}}
 async function loadLib(){if(!S.server)return;let items=[];try{items=(await (await fetch('/library')).json()).items||[]}catch(e){}
  $('#lib').style.display=items.length?'block':'none';
- $('#libList').innerHTML=items.map(x=>`<div class="li" data-id="${esc(x.id)}"><div><b>${esc(libName(x))}</b><small title="${esc((x.note||''))}">${x.kind==='style'?'Style':'Reference'}${x.style?' · '+esc(String(x.style).replace(/^lemo:/,'')):''}${x.accent?' · '+esc(x.accent):''}${x.note?' · '+esc(x.note):''}</small></div>${x.url?'<button class="use" type="button">Use</button>':'<span></span>'}<button class="x" type="button" title="Remove from library">×</button></div>`).join('');
+ $('#libList').innerHTML=items.map(x=>`<div class="li" data-id="${esc(x.id)}"><div><b>${esc(libName(x))}</b><small title="${esc((x.note||''))}">${x.kind==='style'?'Style':'Reference'}${x.style?' · '+esc(String(x.style).replace(/^lemo:/,'')):''}${x.accent?' · '+esc(x.accent):''}${x.uses?' · used '+x.uses+'×':''}${x.prompt?' · prompt saved':''}</small>${x.prompt?'<small class="lp" title="'+esc(x.prompt)+'">'+esc(x.prompt.slice(0,90))+(x.prompt.length>90?'…':'')+'</small>':''}</div>${x.url?'<button class="use" type="button">Use</button>':'<span></span>'}<button class="x" type="button" title="Remove from library">×</button></div>`).join('');
  [...document.querySelectorAll('#libList .li')].forEach(r=>{const x=items.find(i=>i.id===r.dataset.id);
-  const u=r.querySelector('.use');if(u)u.onclick=()=>{if(![...document.querySelectorAll('.ref input[type=url]')].some(i=>i.value.trim()===x.url)){const e=[...document.querySelectorAll('.ref')].find(d=>!d.querySelector('input[type=url]').value.trim());if(e)e.remove();addRef(x.url,true);saveRefs();refresh()}};
+  const u=r.querySelector('.use');if(u)u.onclick=()=>{if(![...document.querySelectorAll('.ref input[type=url]')].some(i=>i.value.trim()===x.url)){const e=[...document.querySelectorAll('.ref')].find(d=>!d.querySelector('input[type=url]').value.trim());if(e)e.remove();addRef(x.url,true);saveRefs()}if(x.prompt){const p=$('#prompt');if(p&&(!p.value.trim()||p.value.trim()===x.prompt||confirm('Replace the prompt in the box with the saved one?'))){p.value=x.prompt;p.dispatchEvent(new Event('input',{bubbles:true}))}}refresh()};
   r.querySelector('.x').onclick=async()=>{await fetch('/library',{method:'POST',body:JSON.stringify({action:'remove',id:x.id})});loadLib()}})}
 async function pollRefs(){try{const d=await (await fetch('/references')).json();(d.links||[]).forEach(x=>{const row=[...document.querySelectorAll('.ref')].find(r=>r.querySelector('input[type=url]').value.trim()===x.url);if(row)showSt(row,x)})}catch(e){}
  setTimeout(pollRefs,3000)}

@@ -13,9 +13,7 @@ f = pathlib.Path(a.project) / "references.json"
 d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"links": []}
 for x in d["links"]:
     if x["url"] == a.url:
-        x.update({"status": a.status, "style": a.style, "note": a.note, "updated": time.time()}); break
-else: d["links"].append({"url": a.url, "clone": True, "status": a.status, "style": a.style, "note": a.note, "updated": time.time()})
+        x.update({"status": a.status, "style": a.style, "note": a.note, "title": a.title, "accent": a.accent, "updated": time.time()}); break
+else: d["links"].append({"url": a.url, "clone": True, "status": a.status, "style": a.style, "note": a.note, "title": a.title, "accent": a.accent, "updated": time.time()})
 f.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8"); print("reference:", a.status, a.url)
-if a.status in ("cloned", "partial"):      # keep what was learned, so the same link is never studied twice
-    try: library.upsert("reference", a.url, a.title, a.style, a.accent, a.note, a.status)
-    except Exception as ex: print("library not updated:", ex)
+# what was learned stays in references.json; the link joins the library when a video made with it is delivered (library.record_film)

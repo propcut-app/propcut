@@ -61,8 +61,7 @@ def save_refs(project, links):
     for x in (links or [])[:8]:
         u = str((x.get("url") if isinstance(x, dict) else x) or "").strip()[:500]
         if not re.match(r"https?://[^\s]+$", u): continue
-        try: LIB.upsert("reference", u)      # every link the realtor attaches is kept in their own library
-        except Exception: pass
+        # a link joins the library only after a video made with it was delivered (library.record_film), so the library holds what worked
         o = dict(old.get(u) or {"status": "new"}); o["url"] = u; o["clone"] = not (isinstance(x, dict) and x.get("clone") is False)
         out.append(o)
     project.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps({"links": out}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -494,7 +493,7 @@ def make_handler(project):
                 (project / "storyboard.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
                 ACT.log(project, "You approved the plan" if data.get("state") == "approved" else "You sent your changes to the plan" if data.get("state") == "revised" else "Plan saved", "")
                 return self.send(200, {"saved": "storyboard.json", "state": data.get("state")})
-            if self.path == "/project/new":      # finish this project: everything moves to <parent>/Finished/<date>-<title> (library and brand profile too), so the next one starts from nothing
+            if self.path == "/project/new":      # finish this project: everything moves to <parent>/Finished/<date>-<title> (brand profile too; the library of finished videos stays), so the next one starts from nothing
                 def _j(n):
                     try: return json.loads((project / n).read_text(encoding="utf-8-sig"))
                     except Exception: return None
@@ -541,7 +540,7 @@ def make_handler(project):
 def archive_project(project, keep=(), keep_uploads=None, library=False):
     """Finish a project: move its files to <parent>/Finished/<date>-<title>, so the next project starts from nothing.
     keep: file names that stay. keep_uploads: None moves uploads/ too; a set of file names keeps those uploads (the new brief's own footage) and moves the rest.
-    library: also move the realtor's saved reference library and brand profile (~/.propcut) into the archive. Nothing is deleted. Returns the archive folder, or None if there was nothing."""
+    library: also move the realtor's brand profile (~/.propcut) into the archive; the reference library stays. Nothing is deleted. Returns the archive folder, or None if there was nothing."""
     import shutil, time as _t
     project = pathlib.Path(project)
     try: br = json.loads((project / "brief.json").read_text(encoding="utf-8-sig"))
@@ -558,7 +557,7 @@ def archive_project(project, keep=(), keep_uploads=None, library=False):
     extra = []
     if library:
         import library as _L
-        for f in (_L.FILE, PROFILE):
+        for f in (PROFILE,):      # the library of finished videos stays: it is what makes the next video one click
             if f.exists(): extra.append((f, pathlib.Path(f.name)))
     if not moves and not extra: return None
     words = re.sub(r"[^a-z0-9]+", "-", str(br.get("prompt") or (br.get("video") or {}).get("name") or "project").lower()).strip("-")[:40].strip("-") or "project"

@@ -38,16 +38,21 @@ class Lib(unittest.TestCase):
         with self.assertRaises(ValueError): library.upsert("reference", "file:///C:/secret.txt")
         with self.assertRaises(ValueError): library.upsert("reference", "javascript:alert(1)")
 
-    def test_attaching_a_link_in_the_page_saves_it_and_the_library_is_served(self):
+    def test_a_link_joins_the_library_only_when_a_video_made_with_it_is_delivered(self):
         self.call("POST", "/references", {"links": [{"url": "https://pin.it/abc", "clone": True}]})
+        self.assertEqual(self.call("GET", "/library")[1]["items"], [])      # attached, not delivered yet
+        (self.p / "brief.json").write_text(json.dumps({"prompt": "Short tour, confident"}), encoding="utf-8")
+        os.environ["PROPCUT_HOME"] = str(self.home); library.record_film(self.p)
         items = self.call("GET", "/library")[1]["items"]
-        self.assertEqual([i["url"] for i in items], ["https://pin.it/abc"])
+        self.assertEqual([(i["url"], i["prompt"], i["uses"]) for i in items], [("https://pin.it/abc", "Short tour, confident", 1)])
         self.assertTrue((self.home / "library.json").is_file()); self.assertFalse((self.p / "library.json").exists())      # never inside a project
 
     def test_reference_status_writes_what_was_learned(self):
         self.call("POST", "/references", {"links": [{"url": "https://pin.it/abc"}]})
         subprocess.run([sys.executable, str(HERE / "reference_status.py"), str(self.p), "https://pin.it/abc", "--status", "cloned", "--style", "lemo:dark-keynote", "--accent", "#FF7A1A", "--note", "icons differ"],
                        check=True, capture_output=True, env=dict(os.environ, PROPCUT_HOME=str(self.home)))
+        self.assertEqual(self.call("GET", "/library")[1]["items"], [])
+        library.record_film(self.p)
         e = self.call("GET", "/library")[1]["items"][0]; self.assertEqual((e["status"], e["style"], e["note"]), ("cloned", "lemo:dark-keynote", "icons differ"))
 
     def test_a_style_can_be_saved_and_a_entry_removed(self):
