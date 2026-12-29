@@ -494,25 +494,15 @@ def make_handler(project):
                 (project / "storyboard.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
                 ACT.log(project, "You approved the plan" if data.get("state") == "approved" else "You sent your changes to the plan" if data.get("state") == "revised" else "Plan saved", "")
                 return self.send(200, {"saved": "storyboard.json", "state": data.get("state")})
-            if self.path == "/project/new":      # finish this project: everything in the project folder moves to <parent>/Finished/<date>-<title>, so the next project starts from nothing
-                import shutil, time as _t
+            if self.path == "/project/new":      # finish this project: everything moves to <parent>/Finished/<date>-<title> (library and brand profile too), so the next one starts from nothing
                 def _j(n):
                     try: return json.loads((project / n).read_text(encoding="utf-8-sig"))
                     except Exception: return None
                 rs, cs, br = _j("result.json") or {}, _j("compress.json") or {}, _j("brief.json") or {}
                 if cs.get("state") == "running": return self.send(409, {"error": "your video is still being made lighter, try again in a moment"})
                 if br and rs.get("state") != "ready": return self.send(409, {"error": "this project is not finished yet"})
-                items = list(project.iterdir())
-                if not items: return self.send(200, {"archived": None})
-                words = re.sub(r"[^a-z0-9]+", "-", str(br.get("prompt") or (br.get("video") or {}).get("name") or "project").lower()).strip("-")[:40].strip("-") or "project"
-                dest = base = project.parent / "Finished" / (_t.strftime("%Y-%m-%d_%H%M") + "-" + words); n = 2
-                while dest.exists(): dest = base.with_name(base.name + f"-{n}"); n += 1
-                dest.mkdir(parents=True); failed = []
-                for p_ in items:
-                    try: shutil.move(str(p_), str(dest / p_.name))
-                    except Exception: failed.append(p_.name)
-                if failed: return self.send(500, {"error": "could not move " + ", ".join(failed[:4]) + ". Close any program using them and try again.", "archived": str(dest)})
-                return self.send(200, {"archived": str(dest)})
+                try: return self.send(200, {"archived": str(archive_project(project, library=True) or "")})
+                except OSError as e: return self.send(500, {"error": str(e)})
             if self.path != "/brief": return self.send(404, {"error": "not found"})
             try:      # do not hand Claude a video that is still being replaced by its lighter version
                 if json.loads((project / "compress.json").read_text(encoding="utf-8")).get("state") == "running":
@@ -521,6 +511,17 @@ def make_handler(project):
             try: data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
             except Exception: return self.send(400, {"error": "invalid json"})
             project.mkdir(parents=True, exist_ok=True)
+            try:
+                if (json.loads((project / "result.json").read_text(encoding="utf-8-sig")) or {}).get("state") == "ready":      # the folder still holds a finished project: this brief is a new one
+                    def _strs(o):
+                        if isinstance(o, str): yield o
+                        elif isinstance(o, dict):
+                            for v in o.values(): yield from _strs(v)
+                        elif isinstance(o, list):
+                            for v in o: yield from _strs(v)
+                    names = {pathlib.PurePosixPath(t.replace("\\", "/")).name for t in _strs(data)}
+                    archive_project(project, keep={"compress.json", "preview.json", "preview.pending", ".watching", "references.json"}, keep_uploads=names)
+            except Exception: pass
             data["submitted_at"] = __import__("time").time()      # lets wait_for.py notice a new submission
             (project / "brief.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
             ACT.log(project, "Got your brief. Waiting for Claude Code to pick it up" , "received")
@@ -535,6 +536,40 @@ def make_handler(project):
             self.send(200, {"saved": "brief.json", "sound": "sound.json" if data.get("sound") else None})
 
     return H
+
+
+def archive_project(project, keep=(), keep_uploads=None, library=False):
+    """Finish a project: move its files to <parent>/Finished/<date>-<title>, so the next project starts from nothing.
+    keep: file names that stay. keep_uploads: None moves uploads/ too; a set of file names keeps those uploads (the new brief's own footage) and moves the rest.
+    library: also move the realtor's saved reference library and brand profile (~/.propcut) into the archive. Nothing is deleted. Returns the archive folder, or None if there was nothing."""
+    import shutil, time as _t
+    project = pathlib.Path(project)
+    try: br = json.loads((project / "brief.json").read_text(encoding="utf-8-sig"))
+    except Exception: br = {}
+    moves = []
+    for p_ in project.iterdir():
+        if p_.name in keep: continue
+        if p_.name == "uploads" and keep_uploads is not None:
+            for kind in (d for d in p_.iterdir() if d.is_dir()):
+                for f in kind.iterdir():
+                    if f.name not in keep_uploads: moves.append((f, pathlib.Path("uploads") / kind.name / f.name))
+            continue
+        moves.append((p_, pathlib.Path(p_.name)))
+    extra = []
+    if library:
+        import library as _L
+        for f in (_L.FILE, PROFILE):
+            if f.exists(): extra.append((f, pathlib.Path(f.name)))
+    if not moves and not extra: return None
+    words = re.sub(r"[^a-z0-9]+", "-", str(br.get("prompt") or (br.get("video") or {}).get("name") or "project").lower()).strip("-")[:40].strip("-") or "project"
+    dest = base = project.parent / "Finished" / (_t.strftime("%Y-%m-%d_%H%M") + "-" + words); n = 2
+    while dest.exists(): dest = base.with_name(base.name + f"-{n}"); n += 1
+    failed = []
+    for src, rel in moves + extra:
+        try: (dest / rel).parent.mkdir(parents=True, exist_ok=True); shutil.move(str(src), str(dest / rel))
+        except Exception: failed.append(src.name)
+    if failed: raise OSError("could not move " + ", ".join(failed[:4]) + ". Close any program using them and try again. The rest is saved in " + str(dest))
+    return dest
 
 
 def alive(port):

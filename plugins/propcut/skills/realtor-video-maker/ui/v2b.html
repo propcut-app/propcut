@@ -358,7 +358,7 @@ html[data-theme=dark] .ccpill .ccchip{color:#eef1e6}
    <section class="blk" data-s="2">
   <div class="lab"><b>2</b>Your prompt</div>
   <div class="sub">What is the video about, who is it for, what should people do after watching?</div>
-  <textarea id="prompt" placeholder="Example: A 45-second reel about why first-time buyers should get pre-approved before house hunting. Confident, fast, end with 'DM me PREAPPROVE'."></textarea>
+  <textarea id="prompt" autocomplete="off" placeholder="Example: A 45-second reel about why first-time buyers should get pre-approved before house hunting. Confident, fast, end with 'DM me PREAPPROVE'."></textarea>
   <div class="chips" id="chips"></div>
  </section>
    <section class="blk" data-s="3">
@@ -520,6 +520,7 @@ $('#revGo').onclick=async()=>{const t=$('#rev').value.trim(),fs=ATT_G.files.filt
 /* start */
 (async()=>{try{const st=await (await fetch('/state')).json();S.server=!!st.project}catch(e){}
  try{const d=await (await fetch('/styles.json')).json();S.styles=d.styles||[]}catch(e){}
+ try{if(sessionStorage.getItem('pc_saved')!==null)localStorage.removeItem('propcut_v2')}catch(e){}
  try{const p=JSON.parse(localStorage.getItem('propcut_v2')||'{}');Object.keys(p).forEach(k=>{if($('#'+k))$('#'+k).value=p[k]})}catch(e){}
  try{const d=await (await fetch('/references')).json();(d.links||[]).forEach(x=>addRef(x.url,x.clone!==false,x))}catch(e){}
  if(!$('#refs').firstChild)addRef();
@@ -653,7 +654,7 @@ async function drawPg(p,i){const box=$('#pg');if(i<0&&p.step==='rendering')i=5;i
   if(!nb.dataset.c){nb.dataset.c='1';nb.textContent='Click again to save it and start empty';setTimeout(()=>{nb.dataset.c='';nb.textContent='Start a new project'},6000);return}
   nb.disabled=true;nb.textContent='Saving…';
   try{const r=await fetch('/project/new',{method:'POST'});if(r.status===404)throw new Error('Close PropCut and open it again once, then press this button again.');const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not save');
-   try{localStorage.removeItem('propcut_v2');sessionStorage.clear();sessionStorage.setItem('pc_saved',d.archived||'')}catch(e){}location.href='/studio'}
+   try{localStorage.removeItem('propcut_v2');sessionStorage.clear();sessionStorage.setItem('pc_saved',d.archived||'')}catch(e){}location.href='/studio?new='+Date.now()}
   catch(e){nb.disabled=false;nb.dataset.c='';nb.textContent='Start a new project';m.textContent=e.message}};
  [...$('#pgL').children].forEach((el,k)=>{el.className=fin||k<i?'d':k===i?'a':'';if(k===i&&!fin)el.style.setProperty('--w',Math.round((frac||.45)*100)+'%')});
  const sc=PGS[p.step]!==undefined?PGS[p.step]:Math.min(i,6);[...box.querySelectorAll('.pm')].forEach((el,k)=>el.classList.toggle('on',k===sc));

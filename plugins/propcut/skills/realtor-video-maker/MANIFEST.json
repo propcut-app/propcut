@@ -1,7 +1,7 @@
 {
  "files": {
   "CHANGELOG.md": "8fb9e6c08b6ee9237da4430c3a751043cbdc4c142654e4355e5643429b719458",
-  "SKILL.md": "66d90941dcbdec5e476c8eba64fe62ced642899a5bc6b425e55fda75efaeecee",
+  "SKILL.md": "6fd1c77cc2444ad0cf283e7c7271f99d2e9b0ad963a9454259a2e9b4ef68de6d",
   "VERSION": "dc24feb5bd35084d8ae32a4eafbec12352707d4662401fcbcc9bbd696cde77a9",
   "references/copywriting.md": "c81d2222dda2e847ec9e91064b35f2b7893d1b37d833deb6a2da56ae883e8ed9",
   "references/graphics.md": "e6e3d38337d1e2ad483ae124a0b7eaa4536145e4aa688841dd34d0fcbff254ed",
@@ -28,7 +28,7 @@
   "scripts/film_thumbs.py": "8efab0af4d7e8c01f92323fd537f85f1a06e462698d020c827e6bc7a844d5a41",
   "scripts/icons.py": "e665891ae59cde1b632bd0c3ba8b462f78feb1db9abc7ca981a88caea4dd2adb",
   "scripts/install_deps.py": "3929058ad5ff7e753d65233d7863dd4f92f83ab30a85666c07925a537693a998",
-  "scripts/intake_server.py": "a88fb25f7fdccc8b621933ee95243c2d678f84844aca89658ac36a1329d794e8",
+  "scripts/intake_server.py": "cb337f708e59827a0a60f4844c37e6886d380b0aa91774db67ecefee9b45f95e",
   "scripts/integrity.py": "a0ace7068db017659a929fc3b2f5b59753c6da5d8904f800a8dd52d78927dcbf",
   "scripts/library.py": "b7970620cbf18b62a5484111eb40074dbee2d8757f9ee113de9fd5eea8a17c43",
   "scripts/make_sound_assets.py": "7205200c4bbffbf5258f251ad1ff1396ef2996f5164d305275db40cabaeaf520",
@@ -68,7 +68,7 @@
   "ui/styles.json": "858ddbedeb3793bd5ee83a5d33bea392b2711f679fab33c37fc8ea491c4a6afc",
   "ui/terms.html": "767515603d28033325839b78369099b260f27a0e7be81088302037555689e16d",
   "ui/v2.html": "8391615e63cd54969fde003aa0d7efb6c126d17506fce544603d83080ab59b10",
-  "ui/v2b.html": "445d428b9891971e1f533256b9e84dd7a58f9d245031210e2e76f29b255263dc"
+  "ui/v2b.html": "18f7b7c272098fff791eaf7e32f45448f20c55eb79aebea568ec06675f3316d7"
  },
  "version": "0.10.0"
 }
