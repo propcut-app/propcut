@@ -221,7 +221,7 @@ body.hasreel .stwork>#plan:not([data-open="1"]){display:none}
 body.hasreel .stwork>#reel{grid-column:1;grid-row:2;width:auto}
 body.hasreel .stwork>#side{grid-column:2;grid-row:2;align-self:center;max-width:460px;min-width:0;width:100%}
 body.hasreel #side .pgstage{margin:0;height:190px}
-body.hasreel #side .act{margin:14px 0 0;max-height:34vh;overflow:auto}
+body.hasreel #side .act{margin:14px 0 0}
 body.hasreel:has(#plan[data-open="1"]) #reel,body.hasreel:has(#plan[data-open="1"]) #side{display:none}
 body.hasreel .stwork>#plan[data-open="1"]{min-height:0;overflow:auto}
 body.hasreel .phwrap{flex:1;min-height:0;gap:6px;justify-content:center}
@@ -772,7 +772,7 @@ const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 const hm=t=>{const d=new Date(t*1000);return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})};
 async function tick(){try{const r=await (await fetch('/activity?since='+next)).json();
  if(r.next<next){next=0;ol.innerHTML=''}
- if(r.items&&r.items.length){box.hidden=false;const stick=ol.scrollTop+ol.clientHeight>=ol.scrollHeight-30;
+ if(r.items&&r.items.length){box.hidden=false;const stick=first||ol.scrollTop+ol.clientHeight>=ol.scrollHeight-30;
   ol.querySelectorAll('li.new').forEach(x=>x.classList.remove('new'));
   r.items.forEach(it=>{if(it.n<next)return;const li=document.createElement('li');li.className=first?'':'new';li.innerHTML='<time>'+hm(it.t)+'</time><span>'+e(it.text)+'</span>';ol.appendChild(li);last=it.t});
   while(ol.children.length>120)ol.removeChild(ol.firstChild);if(stick)ol.scrollTop=ol.scrollHeight}
