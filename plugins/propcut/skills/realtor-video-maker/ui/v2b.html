@@ -274,7 +274,11 @@ body[data-m=brief] .rl-brief,body[data-m=scenes] .rl-scenes{display:flex}
 .rail .rtile{width:100%;opacity:.8}.rail .rtile.on{transform:none}
 .rail .rtile.on,.rail .rtile:hover{opacity:1}
 .stbrief,.stwork{display:none;height:100%}
-body[data-m=brief] .stbrief{display:block;padding:34px 40px}
+body[data-m=brief] .stbrief{display:flex;flex-direction:column;align-items:center;padding:34px 40px 64px;overflow:auto}
+body[data-m=brief] .stbrief>h1,body[data-m=brief] .stbrief>.lead,body[data-m=brief] .stbrief>section{width:min(640px,100%)}
+body[data-m=brief] .stbrief>h1{margin-top:auto}
+body[data-m=brief] .stbrief>section{margin-bottom:0}
+body[data-m=brief] .stbrief>:last-child{margin-bottom:auto}
 body[data-m=scenes] .stwork{display:flex;flex-direction:column;align-items:center;padding:22px 26px 18px;gap:10px;overflow:auto}
 .stbrief>section{display:none;box-shadow:none;background:none;padding:0;margin:0 0 18px;max-width:640px}
 body[data-s="1"] .stbrief>section[data-s="1"],body[data-s="2"] .stbrief>section[data-s="2"],body[data-s="3"] .stbrief>section[data-s="3"],body[data-s="4"] .stbrief>section[data-s="4"]{display:block}
