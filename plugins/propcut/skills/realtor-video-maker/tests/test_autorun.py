@@ -67,5 +67,18 @@ class Auto(unittest.TestCase):
         self.assertFalse(self.A.run_phase(self.p, "plan"))
         self.assertTrue(any("stopped before it finished" in json.loads(l)["text"] for l in (self.p / "activity.jsonl").read_text(encoding="utf-8").splitlines()))
 
+    def test_giving_up_stops_claude_and_writes_nothing_more(self):
+        import threading
+        fake = pathlib.Path(self.exe).parent / "fake_claude.py"
+        fake.write_text("import sys,time\nsys.stdin.read()\ntime.sleep(60)\n")
+        self.A.STATE.update(running=True)
+        th = threading.Thread(target=lambda: (self.A.run_phase(self.p, "build"), self.A.STATE.update(running=False))); th.start()
+        for _ in range(50):
+            if self.A.CHILD.get("p") is not None: break
+            time.sleep(0.1)
+        t0 = time.time(); self.assertTrue(self.A.stop(wait=20)); th.join(5)
+        self.assertLess(time.time() - t0, 15); self.assertFalse(th.is_alive())
+        self.assertFalse((self.p / "activity.jsonl").exists())      # no "stopped before it finished" message after the realtor started over
+
 
 if __name__ == "__main__": unittest.main()

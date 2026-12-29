@@ -14,7 +14,7 @@
   "scripts/activity.py": "d01dbeea0be663f4d360545d858739b99c9b44e52356ea1ba72e639cd3048d2f",
   "scripts/analyze_speech.py": "c15c0aa66d30083d6be024eeeebd982e42a36b9a19954bb3dbca64b3d8c2ebb7",
   "scripts/ask_user.py": "faf7fc3b13d92ba3f543664034dd3c063170616efaff9565dfacb4bc61633edb",
-  "scripts/autorun.py": "89906e5de347e25da41923016d0c3a5a64932580a9924bfe6c88325dc4decab9",
+  "scripts/autorun.py": "cf72ae6ae78a4f3c0d154fde0abfebefe89604f0f885b1d6dcb2c1ded1fef26f",
   "scripts/bp_background.py": "1d7e64c65bc4ddc747662bc724d57f05586de5e18018949134c43e4d60828361",
   "scripts/build_cards.py": "90086080e950067746e292a9adf6b16071d52af63dcec247063fb30037ae93b9",
   "scripts/build_full.py": "f9f5464c16acee2d3369746a3224197cfedfea530dbddc8e0d1053266b57726a",
@@ -29,7 +29,7 @@
   "scripts/film_thumbs.py": "8efab0af4d7e8c01f92323fd537f85f1a06e462698d020c827e6bc7a844d5a41",
   "scripts/icons.py": "e665891ae59cde1b632bd0c3ba8b462f78feb1db9abc7ca981a88caea4dd2adb",
   "scripts/install_deps.py": "3929058ad5ff7e753d65233d7863dd4f92f83ab30a85666c07925a537693a998",
-  "scripts/intake_server.py": "a17c2f0e4b4f9a23b7f17257c0b9e726d3faf7b22bb7c7071e1a0db7f277bde6",
+  "scripts/intake_server.py": "7244c516657317b525bbe4c9c72dbe099a80d2919326d91b3911c40f7499d9b0",
   "scripts/integrity.py": "a0ace7068db017659a929fc3b2f5b59753c6da5d8904f800a8dd52d78927dcbf",
   "scripts/library.py": "7410cd8a2f4f547b787c0fc2b681ac638c1c709f9f3945bbf04d4a96b1748ded",
   "scripts/make_sound_assets.py": "7205200c4bbffbf5258f251ad1ff1396ef2996f5164d305275db40cabaeaf520",
@@ -54,7 +54,7 @@
   "tests/test_activity_feed.py": "89b9588137d4456c1f2a3462c4f834a8def89ccdbec29d49c6e0abf75674a1da",
   "tests/test_agent_status.py": "abcedea457ff112c98d556e8f50c545cfc1840072b98429151fe44690a504871",
   "tests/test_ask_popup.py": "c3b1b78bd12b966e7fdcfd2b973cda6270d776743e3cc89cca6293ae15d3304d",
-  "tests/test_autorun.py": "27c829e483cb37c1e037e3d2c0bffd39b40fc0f3a6fc98f885820516b679dee6",
+  "tests/test_autorun.py": "46378f7728d12755dcfd3d2e868d1e6ed145f393d4435f7249ce0116c5750113",
   "tests/test_compress_video.py": "7192aede4cd15600fbfc043fb6d1f562bb19a698a2a95841e14f2bcff6caefbc",
   "tests/test_install_deps.py": "69e30b8203bb259fe44c6ff8344064a4ae83be2eddb8a763873e7a1a12f8df13",
   "tests/test_integrity.py": "d1b7626319cd1a11f667d4c4067313d0ddf88b7164c6182f03ed4ec12f211446",
@@ -70,7 +70,7 @@
   "ui/styles.json": "858ddbedeb3793bd5ee83a5d33bea392b2711f679fab33c37fc8ea491c4a6afc",
   "ui/terms.html": "767515603d28033325839b78369099b260f27a0e7be81088302037555689e16d",
   "ui/v2.html": "8391615e63cd54969fde003aa0d7efb6c126d17506fce544603d83080ab59b10",
-  "ui/v2b.html": "695b5ec912dc7306a5c23cdec17d6be805476d1dbf69264a1d03e124bcfb6adb"
+  "ui/v2b.html": "94abb4a8a4a64176f7c31bb68b173ff95e9afddb3c5f0ea9e4eae12ed651477b"
  },
  "version": "0.10.0"
 }

@@ -501,6 +501,11 @@ def make_handler(project):
                 (project / "storyboard.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
                 ACT.log(project, "You approved the plan" if data.get("state") == "approved" else "You sent your changes to the plan" if data.get("state") == "revised" else "Plan saved", "")
                 return self.send(200, {"saved": "storyboard.json", "state": data.get("state")})
+            if self.path == "/project/abandon":      # the realtor gave up on a stuck project: stop Claude Code, then save everything to the Finished folder (nothing is deleted) so the page starts empty
+                try: AUTO.stop()
+                except Exception: pass
+                try: return self.send(200, {"archived": str(archive_project(project, library=False) or "")})
+                except OSError as e: return self.send(500, {"error": str(e)})
             if self.path == "/project/new":      # finish this project: everything moves to <parent>/Finished/<date>-<title> (brand profile too; the library of finished videos stays), so the next one starts from nothing
                 def _j(n):
                     try: return json.loads((project / n).read_text(encoding="utf-8-sig"))

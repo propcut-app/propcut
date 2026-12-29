@@ -103,6 +103,24 @@ def _log(project, text, step="received"):
     except Exception: pass
 
 
+CHILD = {"p": None}
+
+
+def stop(wait=15):
+    """the realtor gave up on this project: end Claude Code and everything it started (renders, ffmpeg) and wait until the loop is free"""
+    STATE["abort"] = True
+    p = CHILD.get("p")
+    if p is not None and p.poll() is None:
+        try:
+            if os.name == "nt": subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, timeout=20)
+            else: p.kill()
+        except Exception: pass
+    t0 = time.time()
+    while STATE.get("running") and time.time() - t0 < wait: time.sleep(0.3)
+    STATE["abort"] = False
+    return not STATE.get("running")
+
+
 def run_phase(project, phase):
     exe = find_claude()
     if not exe:
@@ -115,12 +133,13 @@ def run_phase(project, phase):
     flags = 0x08000000 if os.name == "nt" else 0       # no console window
     try:
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT, text=True, encoding="utf-8", cwd=str(project), creationflags=flags)
-        p.stdin.write(_prompt(project, phase)); p.stdin.close()
+        CHILD["p"] = p; p.stdin.write(_prompt(project, phase)); p.stdin.close()
         try: code = p.wait(timeout=PHASE_TIMEOUT)
         except subprocess.TimeoutExpired: p.kill(); code = -1
     except OSError as e:
         log.write(f"could not start: {e}\n"); log.close(); return False
-    log.close()
+    log.close(); CHILD["p"] = None
+    if STATE.get("abort"): return False      # the realtor started over: write nothing into the project any more
     if code != 0:
         _log(project, "Claude Code stopped before it finished. Press Create again, or open autorun.log in the project folder", "received")
         try: subprocess.run([sys.executable, str(HERE / "post_result.py"), str(project), "failed", "--note", "Claude Code stopped before it finished. Try again."], capture_output=True, timeout=30)
