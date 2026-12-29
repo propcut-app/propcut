@@ -1,6 +1,6 @@
 # PropCut user guide
 
-PropCut turns your raw footage and a plain-language prompt into finished short-form videos for Reels, TikTok and Shorts. The interface is called **PropCut**. You never open a timeline editor.
+PropCut turns your raw footage and a plain-language prompt into finished short-form videos for short-form platforms. The interface is called **PropCut**. You never open a timeline editor.
 
 Footage in. Reel out.
 

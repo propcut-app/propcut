@@ -1,5 +1,5 @@
 {
- "_help": "The 99 styles of the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar). Every video is made by the lemo-opuscar skill in exactly one of these styles; ids are 'lemo:<folder>'. A style whose needs contains image-generation also needs an image generator.",
+ "_help": "The reel styles PropCut can use. Every video is made by the style engine in exactly one of these styles; ids are 'lemo:<folder>'. A style whose needs contains image-generation also needs an image generator.",
  "styles": [
   {
    "id": "lemo:archive-lighttable",

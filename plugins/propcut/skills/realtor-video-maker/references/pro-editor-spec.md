@@ -8,7 +8,7 @@ Standing brief from the product owner. Every talking-head edit made with this sk
 - Never change the original footage. Every decision lives in an editable list (`deadair.json`, `scenes.json`/`storyboard.json`, `edits.json`) so the user can review, switch off or adjust it.
 - The user controls every major AI decision (cuts, fillers, silence sensitivity, captions, camera motion, B-roll, music).
 
-**Content and output.** Real-estate talking heads: education, market updates, buyer/seller advice, property marketing, personal brand. Output for Reels, TikTok, Shorts: 1080x1920, 9:16, 30 fps, MP4 H.264, AAC.
+**Content and output.** Real-estate talking heads: education, market updates, buyer/seller advice, property marketing, personal brand. Output for short-form platforms: 1080x1920, 9:16, 30 fps, MP4 H.264, AAC.
 
 ## 1. Analysis
 Transcript with word timestamps, sentence boundaries, silences, filler words, repeated phrases, mistakes and retakes, speaker info, important statements, natural pauses, audio quality. Produce an editable transcript and a proposed edit decision list. Never remove meaningful pauses or alter the intended meaning.

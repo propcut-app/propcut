@@ -1,6 +1,6 @@
 # PropCut
 
-Turn raw realtor footage and a plain-language prompt into finished short-form videos (Reels, TikTok, Shorts). No CapCut needed.
+Turn raw realtor footage and a plain-language prompt into finished short videos for Instagram, TikTok and YouTube Shorts. No CapCut needed.
 
 ## What you get
 

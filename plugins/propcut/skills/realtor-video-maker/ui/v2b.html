@@ -321,7 +321,7 @@ html[data-theme=dark] .ccpill .ccchip{color:#eef1e6}
    <div class="g2">
     <div><label>Your name</label><input type="text" id="agent"></div><div><label>Brokerage</label><input type="text" id="broker"></div>
     <div><label>Phone</label><input type="text" id="phone"></div><div><label>Handle</label><input type="text" id="handle" placeholder="@you"></div>
-    <div><label>Accent color</label><input type="text" id="c1" value="#b2f203"></div><div><label>Platform</label><select id="platform" style="width:100%;background:var(--soft);border:0;border-radius:18px;padding:16px 18px"><option value="reels">Instagram Reels</option><option value="tiktok">TikTok</option><option value="shorts">YouTube Shorts</option></select></div>
+    <div><label>Accent color</label><input type="text" id="c1" value="#b2f203"></div><div><label>Platform</label><select id="platform" style="width:100%;background:var(--soft);border:0;border-radius:18px;padding:16px 18px"><option value="reels">Short-form video</option><option value="tiktok">TikTok</option><option value="shorts">YouTube Shorts</option></select></div>
    </div>
   </details>
  </section>
@@ -411,7 +411,7 @@ async function watchCompress(){try{const c=await (await fetch('/compress')).json
 /* styles */
 const SW=s=>`<div class="pic" style="background:${s.swatch?.bg||'#222'};color:${s.swatch?.dark===false?'#111':'#fff'}">${esc(s.swatch?.a||s.name)}<br>${esc(s.swatch?.b||'')}</div>`;
 function refresh(){try{updSummary()}catch(e){}const n=refs().length,ok=S.video&&!S.video.opt&&(!S.server||S.video.file)&&$('#prompt').value.trim().length>3&&$('#prompt').value.trim().length>3;
- $('#create').disabled=!ok||S.sent;$('#hint').textContent=ok?(n?`Matching your reference${n>1?'s':''} to the closest of 99 styles`:'Claude picks one of 99 styles for you'):(!S.video?'Add your footage':S.video.opt?'Making your video lighter…':'Write a prompt');
+ $('#create').disabled=!ok||S.sent;$('#hint').textContent=ok?(n?`Matching your reference${n>1?'s':''} to the closest style`:'Claude picks the best style for you'):(!S.video?'Add your footage':S.video.opt?'Making your video lighter…':'Write a prompt');
  localStorage.setItem('propcut_v2',JSON.stringify({prompt:$('#prompt').value,agent:$('#agent').value,broker:$('#broker').value,phone:$('#phone').value,handle:$('#handle').value,c1:$('#c1').value,platform:$('#platform').value}))}
 ['prompt','agent','broker','phone','handle','c1','platform'].forEach(i=>$('#'+i).addEventListener('input',refresh));
 
@@ -445,7 +445,7 @@ async function work(){loadCuts();loadReel();try{const p=await (await fetch('/pro
   if(p.step==='review'&&!planApproved)await showPlan();else if(p.step!=='review')$('#plan').innerHTML=planApproved?$('#plan').innerHTML:'';
   const r=await (await fetch('/result')).json();
   if(r.state==='draft'||r.state==='drafted'){$('#render').hidden=false;if(!$('#draft').firstChild){$('#draft').innerHTML=`<div class="sub">Your draft. Press play to watch it. To change anything, describe it under a scene or in the box below. You can attach media and links.</div><div class="pf"><iframe id="pif" src="/build/index.html?editor=1"></iframe></div><div class="pc"><button id="pp" type="button">▶</button><input type="range" id="ps" min="0" max="1000" value="0"><span id="pt">0.0 s</span></div>`;initPlayer()}const b=$('#render');if(b&&!b.dataset.on){b.dataset.on=1;b.onclick=async()=>{b.disabled=true;await fetch('/feedback',{method:'POST',body:JSON.stringify({action:'render',note:''})});$('#rmsg2').textContent='Rendering. This page updates when it is ready.'}}}
-  if(r.state==='ready'&&r.file){$('#fin').innerHTML=`<div class="sub">Your finished video</div><video class="fin" controls src="/${r.file}"></video><div><a class="btn l" style="display:inline-block;margin-top:12px;text-decoration:none" href="/${r.file}" download>Download</a></div>`}}catch(e){}
+  if(r.state==='ready'&&r.file){$('#fin').innerHTML=`<div class="sub">Your finished video</div><video class="fin" controls src="/${r.file}"></video><div><a class="btn l" style="display:inline-block;margin-top:12px;text-decoration:none" href="/${r.file}?dl=1" download>Download</a></div>`}}catch(e){}
  setTimeout(work,2500)}
 /* draft player: the draft page is 1080x1920, shown at one third; the speech track is the clock, the music bed rides along */
 const PL={t:0,playing:false};

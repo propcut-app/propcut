@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+- Removed: the demo mode, the "PropCut demo" watermark and the license-key unlock that an earlier build of this release had added. PropCut makes and lets you download finished videos with no key and no watermark.
+- Changed: videos are now made through a small `propcut-engine` skill. It hands the finished-video step to the style engine installed next to PropCut, so the engine can be updated without changing PropCut.
+- Changed: wording across the page, the guides and the skill says "short video" instead of "reel".
+
 ## 0.9.0
 - New: your own library. Every reference link you attach is saved on your computer (`~/.propcut/library.json`, never inside a project or the plugin), together with the style it was matched to, its accent colour and what could not be copied. The studio shows it under the link box as "Your library" with Use and Remove buttons, and Claude reuses a saved match instead of studying the same link twice. Styles save themselves, with no save button: the look made from each reference when a video is delivered, and every style you make with the Lemo-Opuscar skill, are added to the library automatically.
 - Fixed: the Scenes tab was empty for videos made with the Lemo-Opuscar engine (they have no editable draft). It now shows one frame per scene taken from the finished video.

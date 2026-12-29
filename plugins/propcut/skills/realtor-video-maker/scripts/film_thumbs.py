@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Give every scene of storyboard.json a picture taken from the FINISHED film, so the page's Scenes tab shows what the realtor
-actually got (a film made by the Lemo-Opuscar engine has no editable draft, so there are no draft snapshots to show).
+actually got (a reel made by the style engine has no editable draft, so there are no draft snapshots to show).
 
 Usage: film_thumbs.py <project_dir> <film.mp4>
 Writes frames/<scene id>_film.jpg (one frame from the middle of each scene) and points each scene's `thumb` at it.

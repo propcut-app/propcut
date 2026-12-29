@@ -5,7 +5,7 @@ never inside a project and never in the plugin, so it follows them across projec
 Every reference link the realtor attaches is saved here automatically (intake server), and `reference_status.py` fills in
 what Claude learned (closest style, accent colour, what could not be copied). A saved entry is reused, not re-studied.
 Styles save themselves too, with no button: the look made from each reference when a film is delivered (`record_film`, called by
-`post_result.py ready`), and every style the realtor made with the Lemo-Opuscar skill in ~/lemo-my-styles (`sync_my_styles`).
+`post_result.py ready`), and every style the realtor made with the style engine in ~/lemo-my-styles (`sync_my_styles`).
 
 Usage:
   library.py list
@@ -45,7 +45,7 @@ def _id(kind, key):
 
 
 def sync_my_styles():
-    """styles the realtor made with the Lemo-Opuscar skill live in ~/lemo-my-styles/<slug>/style.json: every one is added here by itself"""
+    """styles the realtor made with the style engine live in ~/lemo-my-styles/<slug>/style.json: every one is added here by itself"""
     root = pathlib.Path(os.environ.get("LEMO_MY_STYLES") or pathlib.Path.home() / "lemo-my-styles")
     try: folders = [d for d in root.iterdir() if (d / "style.json").is_file()]
     except OSError: return

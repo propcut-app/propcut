@@ -1,11 +1,11 @@
 {
  "files": {
   "CHANGELOG.md": "8fb9e6c08b6ee9237da4430c3a751043cbdc4c142654e4355e5643429b719458",
-  "SKILL.md": "b0fb04404b729a5fa0c3a2e66b136256f460477814ab445f71d7b4083a2262e1",
-  "VERSION": "03627dfd7695e0e68ca0cb329b30582a35c49384d98227536edca14080eea08b",
-  "references/copywriting.md": "e343037ba9c44a159218dbe7c27ccec2c2b6fba098940b834861d5eec6b9d963",
+  "SKILL.md": "66d90941dcbdec5e476c8eba64fe62ced642899a5bc6b425e55fda75efaeecee",
+  "VERSION": "dc24feb5bd35084d8ae32a4eafbec12352707d4662401fcbcc9bbd696cde77a9",
+  "references/copywriting.md": "c81d2222dda2e847ec9e91064b35f2b7893d1b37d833deb6a2da56ae883e8ed9",
   "references/graphics.md": "e6e3d38337d1e2ad483ae124a0b7eaa4536145e4aa688841dd34d0fcbff254ed",
-  "references/pro-editor-spec.md": "c9f8d286480d9604037c2c58429c9311fd47e4aa3e6b40f214f865ea8c612076",
+  "references/pro-editor-spec.md": "ef411b7942de19b7e2298040af365b12b2529e09e7baade48c9bc9b9cf216f67",
   "references/sound.md": "8a8baa722e1318bcc9e0530321dfc3ccfcd2e2b1123e6f86d2c6cb4d6b3242eb",
   "references/storyboard.md": "f2ab36eeb2e967717fb86ad6cbf764bf921da571e00aabdc5a205b78cccff9bc",
   "references/styles.md": "3499ae84a539616e56dcbc3082cc53f56b07338dec0227698192f915b5851f7b",
@@ -22,14 +22,15 @@
   "scripts/build_zoomwave.py": "e7dfa26d15a6f1bee791fb134bbbe983d7d5a68be5f68db3e43399e7249e8c8d",
   "scripts/check_setup.py": "dcc210cc7783fe03e49be971858f67d1fda148f7146a2e3db88b14c7c0523797",
   "scripts/compress_video.py": "77ed9f9297f4eb56d29eeb50b02e83f4cd072e9b34e70e4d0deb746a92a46fff",
+  "scripts/engine_name.py": "e90322fbac5af77327f93196d04b4a3f6d6e9d71e770c54d680b7490245d03a8",
   "scripts/facemap.py": "6721eeb64be3b8a0e656ab141c90310c205952637c57d1f4ea76968452e03d50",
   "scripts/fetch_broll.py": "7034cde6f488afed784b16f41aad77d52108c1e29f3543da219c32706fa0ed4b",
-  "scripts/film_thumbs.py": "f367e5c883725ff9039e837c240ba7f6029d5e77c0052f77b4b9e3144e990b1b",
+  "scripts/film_thumbs.py": "8efab0af4d7e8c01f92323fd537f85f1a06e462698d020c827e6bc7a844d5a41",
   "scripts/icons.py": "e665891ae59cde1b632bd0c3ba8b462f78feb1db9abc7ca981a88caea4dd2adb",
   "scripts/install_deps.py": "3929058ad5ff7e753d65233d7863dd4f92f83ab30a85666c07925a537693a998",
   "scripts/intake_server.py": "3bf317ce12e64fd2bfb807a4b525149a45f78ab9be0feff1a6118e5011303265",
   "scripts/integrity.py": "a0ace7068db017659a929fc3b2f5b59753c6da5d8904f800a8dd52d78927dcbf",
-  "scripts/library.py": "1ffa8bcae34f21453e57cb5a210e83b96e321601d471418552b1d8d64d804b5d",
+  "scripts/library.py": "b7970620cbf18b62a5484111eb40074dbee2d8757f9ee113de9fd5eea8a17c43",
   "scripts/make_sound_assets.py": "7205200c4bbffbf5258f251ad1ff1396ef2996f5164d305275db40cabaeaf520",
   "scripts/make_storyboard.py": "898d33c9a4ed9a3b3e425a0673172accd8582dbc476ef0ce1b6d0f66ad58d9ab",
   "scripts/mix_audio.py": "6c25725a1039e22daca625bfba6d14214e1ded1dfab24b602249e2ad1f8c1fa2",
@@ -61,13 +62,13 @@
   "tests/test_server_guard.py": "f2f54b258e87bfe26db0c49b77d5944d7e269382ffbd691e884da6c7864fa0b4",
   "tests/test_sig25519.py": "e93f3655e6331884f30d640f0ad9e422df1f5e2977499cca5dca9cac2f0030e0",
   "ui/home.html": "043d8059ffaf614c623bc6964c18e58e32e917c61f5e48a5af592893c6ab044c",
-  "ui/index.html": "4fb2b7683ec5c8b34fefbdb7ab62b38f9b59964f2f1598ff80fe7d4293406c24",
+  "ui/index.html": "44787f6fed01a67423045422afa35d148cf54b33323ab56e31bc1e9d499abc4c",
   "ui/propcut_icon.png": "71e25499806f251b94cf72b8ff465d67a79a657026ae12f7f8e2945315e5fcc1",
   "ui/propcut_logo.png": "6691af8c8bb5138327d2db4b5397dded583e5bc281ab8c68316828919bf61c8e",
-  "ui/styles.json": "6f9338d95af495176dbca17818a0ae3e96574d8242ccf37b52a957b1a5a29b02",
-  "ui/terms.html": "3e356ea1933757a0f3ea20957c2fe5dda0b31fbc6380a2bfca4e0065ffb76425",
-  "ui/v2.html": "0165293c60e172fb26c130a9ff75e3cb0123486871ec8d7dd4946ac28ef4ffe6",
-  "ui/v2b.html": "b978344d8b5aa1bf560134409124471e09c21fa7eb6759040d08857ba3c4905e"
+  "ui/styles.json": "858ddbedeb3793bd5ee83a5d33bea392b2711f679fab33c37fc8ea491c4a6afc",
+  "ui/terms.html": "767515603d28033325839b78369099b260f27a0e7be81088302037555689e16d",
+  "ui/v2.html": "8391615e63cd54969fde003aa0d7efb6c126d17506fce544603d83080ab59b10",
+  "ui/v2b.html": "ae0bba28eda48c833e8280920b5b186440b75a29ca8e9e0c7c660ce183437b73"
  },
- "version": "0.9.0"
+ "version": "0.10.0"
 }

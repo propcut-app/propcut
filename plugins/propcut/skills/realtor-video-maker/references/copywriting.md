@@ -7,7 +7,7 @@
 - "Tour a dream home for young families"
 Use only facts from the realtor's data.
 
-## Caption structure (Instagram/TikTok)
+## Caption structure (short-form)
 1. Line 1: hook + at most 2 emojis.
 2. Core details: location, price, beds/baths, size, title type (short bullets).
 3. 1-2 distinctive selling points.
